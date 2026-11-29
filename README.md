@@ -18,17 +18,17 @@ the *Scoreboard* page shows each day's forecast next to what actually happened.
 <!-- RESULTS:START -->
 | | |
 |---|---|
-| **Live forecasts scored** | 86 forecasts, 6,081 hours (2026-09-04 to 2026-11-28) |
-| **Live error (MAE)** | 9.62 µg/m³: **42% lower than persistence**, 51% lower than the CAMS forecast |
-| **Forecasts that beat CAMS** | 83 of 86 |
+| **Live forecasts scored** | 87 forecasts, 6,153 hours (2026-09-04 to 2026-11-29) |
+| **Live error (MAE)** | 9.60 µg/m³: **41% lower than persistence**, 51% lower than the CAMS forecast |
+| **Forecasts that beat CAMS** | 84 of 87 |
 | **Backtest** (5-fold rolling origin) | 21% lower MAE than persistence, 21% than seasonal naive, 49% than CAMS |
-| **80% prediction range** | held the measured value 79%–83% of the time in backtest, 74% over 4,209 live hours |
-| **Assistant eval** (30 questions) | 97% of final answers fully grounded, 83% right tool or correct decline; verifier caught invented numbers in 2 first drafts |
-| **Verifier stress test** | caught 406 of 492 seeded wrong numbers (82%); blocked 0 of 500 correct ones |
-| **Unattended** | retrained every night for 162 nights in a row (since 19 Jun 2026) |
+| **80% prediction range** | held the measured value 80%–84% of the time in backtest, 74% over 4,281 live hours |
+| **Assistant eval** (30 questions) | 97% of final answers fully grounded, 87% right tool or correct decline; verifier caught invented numbers in 2 first drafts |
+| **Verifier stress test** | caught 423 of 491 seeded wrong numbers (86%); blocked 0 of 500 correct ones |
+| **Unattended** | retrained every night for 163 nights in a row (since 19 Jun 2026) |
 | **Tests** | 84, run before every retrain and on every push |
 
-<sub>Updated automatically by the nightly job · 2026-11-28</sub>
+<sub>Updated automatically by the nightly job · 2026-11-29</sub>
 <!-- RESULTS:END -->
 
 Persistence ("PM2.5 stays as it is now") is the honest headline baseline.
