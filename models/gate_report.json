@@ -14,15 +14,20 @@
     {
       "name": "no regression vs CAMS",
       "passed": true,
-      "detail": "+48.9% -> +50.0% (drop -1.1%, limit 5%)"
+      "detail": "+50.0% -> +50.0% (drop +0.0%, limit 5%)"
     },
     {
       "name": "no regression at 24h",
       "passed": true,
-      "detail": "MAE 5.97 -> 6.27 (+5.0%, limit 15%)"
+      "detail": "MAE 6.27 -> 6.27 (+0.0%, limit 15%)"
     }
   ],
   "warnings": [
+    {
+      "name": "live inputs",
+      "passed": true,
+      "detail": "weather and CAMS forecasts both fresh"
+    },
     {
       "name": "interval coverage 1h",
       "passed": true,

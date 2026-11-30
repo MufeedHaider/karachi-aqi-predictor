@@ -19,12 +19,13 @@ The `web/` folder is a faster public website with the same assistant (see below)
 <!-- RESULTS:START -->
 | | |
 |---|---|
-| **Live forecasts scored** | 88 forecasts, 6,228 hours (2026-09-04 to 2026-11-30) |
+| **Live forecasts scored** | 88 forecasts, 6,231 hours (2026-09-04 to 2026-11-30) |
 | **Live error (MAE)** | 9.69 µg/m³: **41% lower than persistence**, 52% lower than the CAMS forecast |
 | **Forecasts that beat CAMS** | 81 of 84 |
 | **Backtest** (5-fold rolling origin) | 22% lower MAE than persistence, 22% than seasonal naive, 50% than CAMS |
-| **80% prediction range** | held the measured value 80%–82% of the time in backtest, 74% over 4,356 live hours |
-| **Verifier stress test** | caught 433 of 488 seeded wrong numbers (89%); blocked 0 of 500 correct ones |
+| **80% prediction range** | held the measured value 80%–82% of the time in backtest, 74% over 4,359 live hours |
+| **Assistant eval** (39 questions) | 100% of final answers fully grounded, 100% used the right facts or declined correctly; verifier caught invented numbers in 4 first drafts |
+| **Verifier stress test** | caught 411 of 491 seeded wrong numbers (84%); blocked 0 of 500 correct ones |
 | **Unattended** | retrained every night for 165 nights in a row (since 19 Jun 2026) |
 | **Tests** | 159, run before every retrain and on every push |
 
