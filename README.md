@@ -5,6 +5,10 @@
 [![Live app](https://img.shields.io/badge/live-dashboard-ff4b4b?logo=streamlit&logoColor=white)](https://karachi-aqi-predictor-8pjtbx9mwerlftrzvp3ckg.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)
 
+**[→ Live website](https://karachi-aqi-predictor.netlify.app/)** (fast public site with the chat assistant) · **[▶ Demo video, 1.5 min](https://youtu.be/HC7QEVO6hUE)**
+
+[![Demo video](https://img.youtube.com/vi/HC7QEVO6hUE/maxresdefault.jpg)](https://youtu.be/HC7QEVO6hUE)
+
 Forecasts Karachi's **measured** PM2.5 and AQI 1–72 hours ahead, retrains itself
 every night, scores every forecast it publishes against what the monitors later
 measured, and answers questions about the forecast in English, Urdu or Roman
