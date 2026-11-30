@@ -1,0 +1,1372 @@
+[
+ {
+  "name": "plain grounded numbers",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "The peak is 78.64 µg/m³ with AQI 167.",
+  "bad": []
+ },
+ {
+  "name": "rounding down is fine",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "About 59 µg/m³ at that hour.",
+  "bad": []
+ },
+ {
+  "name": "exact decimals match",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "It should reach 59.1.",
+  "bad": []
+ },
+ {
+  "name": "wrong decimal is flagged",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "It should reach 59.2.",
+  "bad": [
+   "59.2"
+  ]
+ },
+ {
+  "name": "percent form of a fraction",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "It beats CAMS by 52.1% in live use.",
+  "bad": []
+ },
+ {
+  "name": "fraction without percent sign is flagged",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Skill against CAMS is 52.1 in live use.",
+  "bad": [
+   "52.1"
+  ]
+ },
+ {
+  "name": "wrong aqi is flagged",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "AQI will be 134.",
+  "bad": [
+   "134"
+  ]
+ },
+ {
+  "name": "valid date and time",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "On Mon 30 Nov 07:00 it is Unhealthy.",
+  "bad": []
+ },
+ {
+  "name": "time without leading zero",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "At 7:00 it is Unhealthy.",
+  "bad": []
+ },
+ {
+  "name": "invalid date",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Around Tue 3 Dec it clears.",
+  "bad": [
+   "3 Dec"
+  ]
+ },
+ {
+  "name": "invalid time",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "At 07:30 it is Unhealthy.",
+  "bad": [
+   "07:30"
+  ]
+ },
+ {
+  "name": "month first date",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Peak on Dec 01, at 02:00.",
+  "bad": []
+ },
+ {
+  "name": "ordinal date",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "On 30th Nov it is Unhealthy.",
+  "bad": []
+ },
+ {
+  "name": "hour in a time is not read as a day",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Mon 30 Nov 07:00 and Nov 07:00 both fine.",
+  "bad": []
+ },
+ {
+  "name": "month word inside another word",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Separately 12 hours later.",
+  "bad": []
+ },
+ {
+  "name": "year is allowed",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "As of 2026 the forecast is fresh.",
+  "bad": []
+ },
+ {
+  "name": "iso timestamp is allowed",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Built from 2026-11-28 23:00 data.",
+  "bad": []
+ },
+ {
+  "name": "small counts are not claims",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "In the next 72 hours, 3 days, with an 80% range.",
+  "bad": []
+ },
+ {
+  "name": "PM2.5 label is not a number",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "PM2.5 is 48.35 now.",
+  "bad": []
+ },
+ {
+  "name": "negative invented number",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "It is -2.5 below.",
+  "bad": [
+   "-2.5"
+  ]
+ },
+ {
+  "name": "thousands separator",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Based on 6,153 hours.",
+  "bad": []
+ },
+ {
+  "name": "thousands separator wrong",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Based on 7,153 hours.",
+  "bad": [
+   "7,153"
+  ]
+ },
+ {
+  "name": "half a unit above is accepted",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Temperature is 25 degrees.",
+  "bad": []
+ },
+ {
+  "name": "just beyond half a unit is flagged",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Temperature is 24.6 degrees.",
+  "bad": [
+   "24.6"
+  ]
+ },
+ {
+  "name": "wind rounds",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Wind is 14 km/h.",
+  "bad": []
+ },
+ {
+  "name": "wind wrong",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Wind is 15 km/h.",
+  "bad": [
+   "15"
+  ]
+ },
+ {
+  "name": "range quote",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Between 53.8 and 72.8.",
+  "bad": []
+ },
+ {
+  "name": "urdu text with latin digits",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "ہوا کا معیار 48.35 ہے۔",
+  "bad": []
+ },
+ {
+  "name": "urdu digits are refused",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "درجہ حرارت ٢٤ ہے۔",
+  "bad": [
+   "٢٤"
+  ]
+ },
+ {
+  "name": "hindi digits are refused",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "तापमान २४ है",
+  "bad": [
+   "२४"
+  ]
+ },
+ {
+  "name": "computed average is flagged",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "The average of the two is 63.7.",
+  "bad": [
+   "63.7"
+  ]
+ },
+ {
+  "name": "hour not in facts",
+  "facts": {
+   "now_karachi": "Sun 29 Nov 19:00",
+   "forecast": {
+    "this_hour": {
+     "time": "Sun 29 Nov 19:00",
+     "pm2_5": 48.35,
+     "aqi": 133,
+     "category": "Unhealthy for Sensitive Groups"
+    },
+    "peak": {
+     "time": "Tue 01 Dec 02:00",
+     "pm2_5": 78.64,
+     "aqi": 167
+    },
+    "hours": [
+     "Mon 30 Nov 07:00 | PM2.5 59.1 (80% range 53.8 to 72.8) | AQI 154 Unhealthy"
+    ]
+   },
+   "weather": {
+    "current": {
+     "temperature_c": 24.5,
+     "humidity_pct": 45,
+     "wind_kmh": 14.2
+    }
+   },
+   "live_accuracy": {
+    "overall": {
+     "MAE": 9.595,
+     "skill_vs_cams": 0.521
+    },
+    "n_points": 6153
+   },
+   "status": {
+    "forecast_built_from_measurements_up_to": "Sat 28 Nov 23:00",
+    "raw": "2026-11-28 23:00:00"
+   }
+  },
+  "answer": "Clears by 00:00.",
+  "bad": [
+   "00:00"
+  ]
+ }
+]

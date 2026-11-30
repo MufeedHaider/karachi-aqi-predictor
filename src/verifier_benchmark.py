@@ -24,14 +24,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import analyst  # noqa: E402
-from analyst import NUMBER, TRIVIAL, ungrounded_numbers  # noqa: E402
+from analyst import TRIVIAL, ungrounded_numbers  # noqa: E402
 
 OUT = os.path.join(analyst.MODELS, "verifier_benchmark.json")
 SIZES = [0.02, 0.05, 0.10, 0.25, 0.50]
 
 
 def tool_outputs():
-    fc = analyst._forecast()
+    fc = analyst.chat_facts._forecast_frame()
     if fc is not None:  # read the forecast as of its first hour, so it is never "expired"
         start = fc["timestamp"].min()
         analyst._now = lambda: start
@@ -39,12 +39,13 @@ def tool_outputs():
 
 
 def claim_values(outputs):
-    """Numbers a writer would plausibly quote: not ids, not tiny counts."""
+    """Numbers a writer would plausibly quote: not ids, dates, years or tiny counts."""
     vals = set()
     for out in outputs:
-        for token in NUMBER.findall(json.dumps(out, default=str)):
-            v = float(token.replace(",", ""))
-            if token in TRIVIAL or v == 0 or abs(v) > 100000:
+        for v in analyst.numbers_in(out):
+            if v == 0 or abs(v) > 100000:
+                continue
+            if v.is_integer() and (str(int(v)) in TRIVIAL or analyst._is_year(str(int(v)))):
                 continue
             vals.add(v)
     return sorted(vals)

@@ -90,12 +90,14 @@ def render():
             live_part = (f", {iv['coverage']:.0%} over {iv['n_points']:,} live hours" if iv else "")
             lines.append(f"| **80% prediction range** | held the measured value "
                          f"{min(cov):.0%}–{max(cov):.0%} of the time in backtest{live_part} |")
-    if ev:
+    # Only the current assistant design is reported; an older results file is ignored
+    # until the nightly eval replaces it.
+    if ev and "right_facts_rate" in ev.get("totals", {}):
         t = ev["totals"]
         caught = t.get("first_drafts_with_invented_numbers")
         lines.append(
             f"| **Assistant eval** ({t['n']} questions) | {pct(t['grounded_rate'])} of final answers "
-            f"fully grounded, {pct(t['tool_selection_rate'])} right tool or correct decline"
+            f"fully grounded, {pct(t['right_facts_rate'])} used the right facts or declined correctly"
             + (f"; verifier caught invented numbers in {caught} first drafts" if caught is not None else "")
             + " |")
     if vb:

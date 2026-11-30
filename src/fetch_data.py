@@ -26,6 +26,7 @@ secrets and a local .env file, never in source.
 from __future__ import annotations
 
 import os
+import time
 from datetime import datetime, timedelta
 
 import pandas as pd
@@ -75,11 +76,41 @@ WEATHER_RENAME = {
 }
 
 
+RETRIES = 4          # attempts per request
+RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
+def _get_json(url, params):
+    """GET with retries. Open-Meteo is free and shared; from GitHub's shared
+    runner IPs it sometimes answers 429 or times out, which used to leave the
+    forecast without its weather and CAMS inputs for that night. Waiting and
+    trying again (10 s, 20 s, 40 s) fixes almost all of those. Errors that a
+    retry cannot fix (a bad request, say) are raised straight away."""
+    last = None
+    for attempt in range(RETRIES):
+        try:
+            response = requests.get(url, params=params, timeout=TIMEOUT)
+            if response.status_code in RETRY_STATUS:
+                raise requests.HTTPError(f"HTTP {response.status_code}", response=response)
+            response.raise_for_status()
+            return response.json()
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            last = exc
+        except requests.HTTPError as exc:
+            status = getattr(exc.response, "status_code", None)
+            if status not in RETRY_STATUS:
+                raise
+            last = exc
+        if attempt < RETRIES - 1:
+            wait = 10 * 2 ** attempt
+            print(f"  {url.split('/')[2]}: {last}; retrying in {wait}s")
+            time.sleep(wait)
+    raise last
+
+
 def _hourly_frame(url, params, variables, rename):
     """Call an Open-Meteo endpoint and return its hourly block as a DataFrame."""
-    response = requests.get(url, params=params, timeout=TIMEOUT)
-    response.raise_for_status()
-    payload = response.json()
+    payload = _get_json(url, params)
 
     if "hourly" not in payload:
         raise RuntimeError(f"no hourly block in response from {url}: {payload}")
@@ -190,8 +221,9 @@ def main():
         weather.to_csv("data/forecast_weather.csv", index=False)
         print(f"  {len(weather)} hourly rows -> data/forecast_weather.csv")
     except Exception as exc:
-        print(f"  failed: {exc}")
-        print("  the forecaster will carry the last observed weather forward")
+        print(f"::warning title=Forecast weather unavailable::{exc}")
+        print("  the forecaster will carry the last observed weather forward "
+              "and mark the forecast as degraded")
 
     print("\n[3/3] CAMS PM2.5 forecast (model input and benchmark)")
     try:
@@ -199,7 +231,8 @@ def main():
         reference.to_csv("data/reference_forecast.csv", index=False)
         print(f"  {len(reference)} hourly rows -> data/reference_forecast.csv")
     except Exception as exc:
-        print(f"  failed: {exc}")
+        print(f"::warning title=CAMS forecast unavailable::{exc}")
+        print("  the forecast will be marked degraded and show no CAMS line")
 
     print("\nOpen-Meteo ingestion complete.")
     print("Measured ground data comes from src/ground_truth.py (OpenAQ).")

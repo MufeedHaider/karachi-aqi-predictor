@@ -20,7 +20,7 @@ from intervals import (  # noqa: E402
     fit_interval_model,
     interval_metrics,
 )
-from live_scoring import dedupe, forecast_to_archive_rows, score  # noqa: E402
+from live_scoring import dedupe, forecast_to_archive_rows, mask_unavailable_cams, score  # noqa: E402
 
 
 # ------------------------------------------------------------ seasonal naive
@@ -244,3 +244,145 @@ def test_readme_block_is_replaced_and_nothing_else(tmp_path, monkeypatch):
     monkeypatch.setattr(update_readme, "render", lambda: "| new | row |")
     update_readme.main()
     assert readme.read_text() == "intro\n<!-- RESULTS:START -->\n| new | row |\n<!-- RESULTS:END -->\noutro\n"
+
+
+# ------------------------------------------------ degraded inputs (no fake CAMS)
+
+def test_gate_warns_when_inputs_were_degraded_but_never_blocks():
+    new = _results()
+    new["degraded_inputs"] = ["weather", "CAMS"]
+    assert all(ok for _, ok, _ in accuracy_gate.evaluate(new, _results()))
+    bad = [(n, d) for n, ok, d in accuracy_gate.warnings(new) if not ok]
+    assert bad and bad[0][0] == "live inputs" and "weather or CAMS" in bad[0][1]
+
+
+def test_gate_is_quiet_when_inputs_are_fresh():
+    assert all(ok for _, ok, _ in accuracy_gate.warnings(_results()))
+
+
+def test_a_flat_carried_forward_cams_column_is_not_scored_as_a_forecast():
+    real = forecast_to_archive_rows(
+        _published("2026-09-01 23:00", [20.0] * 72, list(np.linspace(5, 15, 72))),
+        "2026-09-02T04:00:00+00:00")
+    stand_in = forecast_to_archive_rows(
+        _published("2026-09-02 23:00", [20.0] * 72, [30.0] * 72),
+        "2026-09-03T04:00:00+00:00")
+    masked = mask_unavailable_cams(pd.concat([real, stand_in]))
+    assert masked.loc[masked["anchor"] == pd.Timestamp("2026-09-01 23:00"), "cams_pm2_5"].notna().all()
+    assert masked.loc[masked["anchor"] == pd.Timestamp("2026-09-02 23:00"), "cams_pm2_5"].isna().all()
+
+
+def test_empty_cams_forecast_is_left_out_of_the_cams_comparison():
+    from live_scoring import daily_scores, join
+
+    good = forecast_to_archive_rows(
+        _published("2026-09-01 23:00", [21.0] * 24, [10.0] * 24), "2026-09-02T04:00:00+00:00")
+    no_cams = forecast_to_archive_rows(
+        _published("2026-09-02 23:00", [23.0] * 24, [np.nan] * 24), "2026-09-03T04:00:00+00:00")
+    ts = pd.date_range("2026-09-01 23:00", periods=50, freq="h")
+    ground = pd.DataFrame({"timestamp": ts, "pm2_5": 20.0})
+    archive = pd.concat([good, no_cams])
+
+    day = daily_scores(join(archive, ground))
+    assert day["cams_available"].tolist() == [True, False]
+    out = score(archive, ground)
+    assert out["days_beating_cams"] == "1 of 1"
+    assert out["n_forecasts_without_cams"] == 1
+    # the model is measured on the CAMS hours only when comparing with CAMS
+    assert out["overall"]["cams_MAE"] == pytest.approx(10.0)
+    assert out["overall"]["skill_vs_cams"] == pytest.approx(0.9)
+    # but its own error counts every scored hour
+    assert out["overall"]["n_points"] == 48
+
+
+# ------------------------------------------- the published forecast file itself
+
+class _Stub:
+    """Stands in for a fitted model: predicts no change from now."""
+    def predict(self, X, *args):
+        return np.zeros(len(X))
+
+
+def _latest_row():
+    from feature_engineering import MODEL_FEATURES, WEATHER_COLS
+
+    row = {c: 1.0 for c in MODEL_FEATURES if not c.startswith("fut_")}
+    row.update({c: 25.0 for c in WEATHER_COLS})
+    row.update({"timestamp": pd.Timestamp("2026-11-01 23:00"),
+                "ground_pm25": 40.0, "cams_pm25": 12.0})
+    return pd.DataFrame([row])
+
+
+def _future_files(tmp_path, with_weather, with_cams):
+    from feature_engineering import WEATHER_COLS
+
+    ts = pd.date_range("2026-11-02 00:00", periods=72, freq="h")
+    (tmp_path / "data").mkdir()
+    if with_weather:
+        w = pd.DataFrame({"timestamp": ts, **{c: 20.0 for c in WEATHER_COLS}})
+        w.to_csv(tmp_path / "data" / "forecast_weather.csv", index=False)
+    if with_cams:
+        pd.DataFrame({"timestamp": ts, "pm2_5": np.linspace(5, 15, 72)}).to_csv(
+            tmp_path / "data" / "reference_forecast.csv", index=False)
+
+
+def test_forecast_publishes_no_cams_line_when_cams_was_unavailable(tmp_path, monkeypatch):
+    from forecast_model import forecast_from_latest
+
+    monkeypatch.chdir(tmp_path)
+    _future_files(tmp_path, with_weather=False, with_cams=False)
+    fc, degraded = forecast_from_latest({h: _Stub() for h in range(1, 73)}, _latest_row())
+    assert degraded == ["weather", "CAMS"]
+    assert len(fc) == 72 and fc["cams_pm2_5"].isna().all()
+    assert (fc["pm2_5_predicted"] == 40.0).all()       # still produces a forecast
+
+
+def test_forecast_keeps_real_cams_when_available(tmp_path, monkeypatch):
+    from forecast_model import forecast_from_latest
+
+    monkeypatch.chdir(tmp_path)
+    _future_files(tmp_path, with_weather=True, with_cams=True)
+    fc, degraded = forecast_from_latest({h: _Stub() for h in range(1, 73)}, _latest_row())
+    assert degraded == []
+    assert fc["cams_pm2_5"].notna().all() and fc["cams_pm2_5"].nunique() > 10
+
+
+def test_fetch_retries_then_gives_up_and_does_not_retry_client_errors(monkeypatch):
+    import fetch_data
+    import requests
+
+    calls = []
+
+    class Resp:
+        def __init__(self, status): self.status_code = status
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise requests.HTTPError(f"HTTP {self.status_code}", response=self)
+        def json(self): return {"hourly": {}}
+
+    sequence = iter([429, 503, 200])
+    monkeypatch.setattr(fetch_data.time, "sleep", lambda s: calls.append(s))
+    monkeypatch.setattr(fetch_data.requests, "get", lambda *a, **k: Resp(next(sequence)))
+    assert fetch_data._get_json("https://x.example/a", {}) == {"hourly": {}}
+    assert calls == [10, 20]                            # waited, then succeeded
+
+    monkeypatch.setattr(fetch_data.requests, "get", lambda *a, **k: Resp(404))
+    with pytest.raises(requests.HTTPError):
+        fetch_data._get_json("https://x.example/a", {})
+    assert calls == [10, 20]                            # 404 is not retried
+
+    monkeypatch.setattr(fetch_data.requests, "get", lambda *a, **k: Resp(429))
+    with pytest.raises(requests.HTTPError):
+        fetch_data._get_json("https://x.example/a", {})
+    assert calls == [10, 20, 10, 20, 40]                # three waits, then gives up
+
+
+def test_readme_ignores_an_eval_file_from_the_old_assistant(monkeypatch):
+    import update_readme
+    old = {"totals": {"n": 30, "grounded_rate": 0.97, "tool_selection_rate": 0.87}}
+    new = {"totals": {"n": 39, "grounded_rate": 1.0, "right_facts_rate": 0.9}}
+    real = update_readme._json
+    for payload, expect in ((old, False), (new, True)):
+        monkeypatch.setattr(update_readme, "_json",
+                            lambda name, p=payload: p if name == "analyst_eval.json" else real(name))
+        assert ("Assistant eval" in update_readme.render()) is expect

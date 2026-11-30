@@ -12,6 +12,7 @@ Urdu through a Gemini assistant that is not allowed to invent numbers.
 
 **[→ Live dashboard](https://karachi-aqi-predictor-8pjtbx9mwerlftrzvp3ckg.streamlit.app)**:
 the *Scoreboard* page shows each day's forecast next to what actually happened.
+The `web/` folder is a faster public website with the same assistant (see below).
 
 ## Results
 
@@ -20,13 +21,12 @@ the *Scoreboard* page shows each day's forecast next to what actually happened.
 |---|---|
 | **Live forecasts scored** | 88 forecasts, 6,228 hours (2026-09-04 to 2026-11-30) |
 | **Live error (MAE)** | 9.69 µg/m³: **41% lower than persistence**, 52% lower than the CAMS forecast |
-| **Forecasts that beat CAMS** | 85 of 88 |
+| **Forecasts that beat CAMS** | 81 of 84 |
 | **Backtest** (5-fold rolling origin) | 22% lower MAE than persistence, 22% than seasonal naive, 50% than CAMS |
 | **80% prediction range** | held the measured value 80%–82% of the time in backtest, 74% over 4,356 live hours |
-| **Assistant eval** (30 questions) | 97% of final answers fully grounded, 90% right tool or correct decline; verifier caught invented numbers in 7 first drafts |
 | **Verifier stress test** | caught 433 of 488 seeded wrong numbers (89%); blocked 0 of 500 correct ones |
-| **Unattended** | retrained every night for 164 nights in a row (since 19 Jun 2026) |
-| **Tests** | 84, run before every retrain and on every push |
+| **Unattended** | retrained every night for 165 nights in a row (since 19 Jun 2026) |
+| **Tests** | 159, run before every retrain and on every push |
 
 <sub>Updated automatically by the nightly job · 2026-11-30</sub>
 <!-- RESULTS:END -->
@@ -82,18 +82,46 @@ caveat.
 
 ## Forecast assistant
 
-Gemini (function calling) can only read the pipeline's outputs through five
-read-only tools: forecast, live track record, backtest, SHAP drivers and system
-status. A verifier then checks every number in the answer against what the tools
-returned, matching the precision the answer used. An answer with a number no tool
-produced is regenerated once, then withheld.
+One question costs one Gemini call. The code first gathers every fact an answer
+could need: the 72-hour forecast (by hour and by part of day), live weather for
+Karachi from Open-Meteo, the live and backtest accuracy, the main drivers and
+the system status. Gemini only writes the answer from that list.
 
-- **Eval:** 30 questions in `evals/analyst_eval.jsonl` (English, Urdu, Roman Urdu,
-  out-of-scope, prompt injection, false premises), run nightly with a real key.
+A verifier then checks every number, date and time in the answer against the
+list, matching the precision the answer used. An answer with a value that is not
+in the list is regenerated once. If it still fails, or Gemini is slow or
+unavailable, the user gets a plain answer written directly from the data, so
+there is always an answer, and it is always grounded. Time limits are fixed
+(about 8 s on the website, 20 s in the dashboard) and a rate-limited model is
+never waited on.
+
+- **Where it runs:** `src/analyst.py` (Streamlit dashboard) and
+  `web/netlify/functions/` (website). The two are kept identical by
+  `tests/test_web_parity.py`, which runs both on the same inputs.
+- **Eval:** 39 questions in `evals/analyst_eval.jsonl` (English, Urdu, Roman Urdu,
+  weather, out-of-scope, prompt injection, false premises), run nightly when a
+  Gemini key is configured.
 - **Verifier stress test:** `src/verifier_benchmark.py` writes answers from real
-  tool outputs, nudges one number by 2–50%, and counts how many the verifier
-  blocks. Misses are collisions, where the wrong number happens to equal another
-  real value in the same data.
+  facts, nudges one number by 2–50%, and counts how many the verifier blocks.
+  Misses are collisions, where the wrong number happens to equal another real
+  value in the same data.
+- **Not included:** a live "right now" PM2.5 reading. The assistant uses the
+  forecast for the current hour plus live weather, and says so.
+
+## Website
+
+`web/` is a static site plus one serverless function (`/api/chat`). It reads the
+nightly files straight from this repository, so a retrain updates the site
+without a redeploy.
+
+1. Netlify: new site from this repository, **Base directory** `web`.
+2. Environment variable `GEMINI_API_KEY` (never in the repository). Optional:
+   `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`, `ALLOWED_ORIGINS`.
+3. `web/netlify.toml` skips deploys when nothing inside `web/` changed, so the
+   nightly data commits do not use deploy credits.
+
+Without a key the chat box still answers, in plain sentences straight from the data.
+Tests: `node --test web/tests/*.test.mjs`.
 
 ## Production safeguards
 
@@ -110,6 +138,7 @@ produced is regenerated once, then withheld.
 ```bash
 pip install -r requirements.txt
 python -m pytest tests -q
+node --test web/tests/*.test.mjs        # website function (Node 20+)
 streamlit run dashboard/app.py          # uses the committed data/ and models/
 ```
 
@@ -132,8 +161,11 @@ in `.env` as `OPENAQ_API_KEY`. The assistant needs `GEMINI_API_KEY`.
 - Ground monitors are low-cost optical sensors (city median of about 6 per hour).
 - Forecasts go live about 5 hours after their latest measurement, because the
   CAMS archive the pipeline needs lags real time.
-- The verifier checks numbers, not wording: an answer can be grounded and still
-  phrased poorly.
+- The verifier checks numbers, dates and times, not wording: an answer can be
+  grounded and still phrased poorly, and a number spelled out in words ("forty")
+  is not checked.
+- If Open-Meteo's CAMS data is unavailable when a forecast is made, that forecast
+  is flagged, shows no CAMS value, and is left out of the comparison with CAMS.
 
 ## License
 

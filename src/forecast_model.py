@@ -178,9 +178,14 @@ def forecast_from_latest(models, df, interval_models=None):
                 else float(latest[col])
             )
 
-        if cams is not None and h in cams.index and pd.notna(cams.loc[h, "pm2_5"]):
+        cams_known = (cams is not None and h in cams.index
+                      and pd.notna(cams.loc[h, "pm2_5"]))
+        if cams_known:
             feat["fut_cams_pm25"] = float(cams.loc[h, "pm2_5"])
         else:
+            # The model still needs a number here, so it gets the last CAMS
+            # value. That is an input stand-in, not a CAMS forecast, so it is
+            # never published or scored as one (see cams_pm2_5 below).
             feat["fut_cams_pm25"] = float(latest["cams_pm25"])
 
         feat["fut_hour_sin"] = np.sin(2 * np.pi * target_ts.hour / 24)
@@ -197,7 +202,9 @@ def forecast_from_latest(models, df, interval_models=None):
             "pm2_5_predicted": round(pm25, 2),
             "aqi_predicted": aqi,
             "aqi_category": category(aqi),
-            "cams_pm2_5": round(feat["fut_cams_pm25"], 2),
+            # Empty when CAMS was unavailable: a carried-forward value is not
+            # a forecast and must not be drawn or scored as one.
+            "cams_pm2_5": round(feat["fut_cams_pm25"], 2) if cams_known else np.nan,
         }
         if interval_models and h in interval_models:
             lo, hi = interval_models[h].predict(X, [current])

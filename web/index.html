@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karachi Air: PM2.5 and AQI forecast for the next 72 hours</title>
+<meta name="description" content="A machine-learning forecast of Karachi's measured PM2.5 and AQI, 1 to 72 hours ahead. It retrains every night and is scored against what the city's monitors actually read.">
+<meta name="theme-color" content="#0b1b2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karachi Air: PM2.5 and AQI forecast for the next 72 hours">
+<meta property="og:description" content="Retrains every night. Scored against real monitor readings. Built by Mufeed Haider.">
+<meta property="og:image" content="https://karachi-air-forecast.netlify.app/og.jpg">
+<meta property="og:url" content="https://karachi-air-forecast.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://karachi-air-forecast.netlify.app/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip" href="#forecast">Skip to the forecast</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#now" aria-label="Karachi Air, back to the top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17h18M5 13h10M8 9h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Karachi Air</a>
+  <nav aria-label="Sections">
+    <a href="#forecast">Forecast</a>
+    <a href="#ask" id="navAsk" hidden>Ask a question</a>
+    <a href="#cams">Why CAMS misses</a>
+    <a href="#record">Track record</a>
+    <a href="#how">How it works</a>
+    <a class="nav-ext" href="https://github.com/MufeedHaider/karachi-aqi-predictor" rel="noopener">Code on GitHub</a>
+  </nav>
+</header>
+
+<section class="hero" id="now" data-tone="light" aria-labelledby="hero-title">
+  <div class="scene" id="scene"></div>
+  <div class="scrim"></div>
+  <div class="hero-copy">
+    <h1 class="hero-when" id="hero-title"><span>Karachi air quality</span><span class="when" id="when">Loading the latest forecast</span></h1>
+    <div class="aqi-row">
+      <span class="aqi-tag">AQI</span>
+      <span class="aqi-num" id="aqiNum" aria-live="polite">&nbsp;</span>
+    </div>
+    <p class="hero-cat" id="heroCat"></p>
+    <p class="hero-advice" id="heroAdvice"></p>
+    <ul class="facts" id="facts"></ul>
+  </div>
+  <div class="wx" id="wx" role="group" aria-label="Current weather in Karachi"></div>
+  <div class="notice" id="notice" role="status" hidden></div>
+</section>
+
+<main>
+  <section class="block" id="forecast" aria-labelledby="h-forecast">
+    <div class="wrap">
+      <h2 id="h-forecast">The next three days</h2>
+      <p class="lede" id="lede"></p>
+      <div class="legend" role="group" aria-label="Chart key">
+        <span><i class="k solid c-model"></i>Model forecast</span>
+        <span><i class="k band"></i>80% range</span>
+        <span id="legCams" hidden><i class="k dash c-cams"></i>CAMS model forecast</span>
+        <span><i class="k dot"></i>Measured by monitors</span>
+        <span><i class="k night"></i>Night</span>
+      </div>
+      <div class="chartbox" id="chartForecast"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="tblForecast"></div></details>
+
+      <h3>Hour by hour</h3>
+      <p class="sub">Each square is one hour. Past hours show what the monitors measured (dot); coming hours show the forecast.</p>
+      <div id="strip"></div>
+      <div class="catkey" id="catkey"></div>
+
+      <h3>Plan around it</h3>
+      <div id="plan" class="plan"></div>
+      <p class="note" id="planNote"></p>
+    </div>
+  </section>
+
+  <section class="block alt" id="ask" aria-labelledby="h-ask" hidden>
+    <div class="wrap">
+      <h2 id="h-ask">Ask about the air</h2>
+      <p class="lede">Ask in plain words: when the air is cleanest tomorrow, whether to open the windows, what the weather is doing. Every number in an answer is checked against the forecast and weather data on this page before you see it.</p>
+      <div class="chat" id="chat">
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+        <div class="chat-tips" id="chatTips" role="group" aria-label="Example questions"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <label class="sr" for="chatInput">Your question</label>
+          <input id="chatInput" name="question" type="text" maxlength="300" dir="auto" enterkeyhint="send" placeholder="For example: when is the air best tomorrow?" required>
+          <button type="submit" id="chatSend">Ask</button>
+        </form>
+        <p class="note chat-note" id="chatNote">Answers use the latest forecast and live weather for Karachi. Please don't type personal details. This is information, not medical advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cams" aria-labelledby="h-cams">
+    <div class="wrap two">
+      <div>
+        <h2 id="h-cams">Why not just use the big global model?</h2>
+        <p class="prose">CAMS is a respected European air-quality model, and the forecast uses it as one of its inputs. But it works on a grid roughly 45 km across, and over Karachi it reads far lower than the city's own monitors, especially in the winter smog season.</p>
+        <p class="prose" id="camsStat"></p>
+        <p class="prose">So this project does not copy CAMS. It predicts what the monitors will read, and learns from history how far CAMS usually sits from them.</p>
+      </div>
+      <div>
+        <div class="legend"><span><i class="k solid c-ink"></i>Monitors, daily average</span><span><i class="k solid c-cams"></i>CAMS, daily average</span></div>
+        <div class="chartbox" id="chartBias"></div>
+        <details class="tableview"><summary>View as a table</summary><div id="tblBias"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="record" aria-labelledby="h-record">
+    <div class="wrap">
+      <h2 id="h-record">Has it actually been right?</h2>
+      <p class="lede">Every night's published forecast is saved, then scored against what the monitors measured afterwards. Nothing is re-run with hindsight.</p>
+      <ul class="stats" id="stats"></ul>
+
+      <div class="two">
+        <div>
+          <div class="chart-head"><h3>Error by day</h3>
+            <div class="seg" role="group" aria-label="Chart mode"><button type="button" class="on" data-mode="daily" aria-pressed="true">Each day</button><button type="button" data-mode="running" aria-pressed="false">Running average</button></div>
+          </div>
+          <p class="sub">Average miss in µg/m³ for each night's 72-hour forecast. Lower is better. Hollow dots are days still being scored.</p>
+          <div class="legend"><span><i class="k solid c-model"></i>This model</span><span><i class="k solid c-cams"></i>CAMS</span><span><i class="k solid c-pers"></i>"Same as now" guess</span></div>
+          <div class="chartbox" id="chartScore"></div>
+          <details class="tableview"><summary>View as a table</summary><div id="tblScore"></div></details>
+        </div>
+        <div>
+          <h3>Error by how far ahead</h3>
+          <p class="sub">The further ahead, the harder it gets, but the model stays ahead of both baselines at every distance.</p>
+          <div class="legend"><span><i class="k solid c-model"></i>This model</span><span><i class="k solid c-cams"></i>CAMS</span><span><i class="k solid c-pers"></i>"Same as now" guess</span></div>
+          <div class="chartbox" id="chartLead"></div>
+          <details class="tableview"><summary>View as a table</summary><div id="tblLead"></div></details>
+        </div>
+      </div>
+      <p class="note" id="recordNote"></p>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <h2 id="h-how">How it works</h2>
+      <ol class="pipe" aria-label="Pipeline">
+        <li><b>Measure</b><span>Hourly PM2.5 from Karachi's air monitors (OpenAQ). The city median is used, so one faulty sensor cannot swing it.</span></li>
+        <li><b>Add context</b><span>Weather and the CAMS forecast from Open-Meteo, plus recent history. 48 inputs, all known at the moment of forecasting.</span></li>
+        <li><b>Predict</b><span>72 separate XGBoost models, one for each hour ahead. Each predicts the <em>change</em> from the current reading.</span></li>
+        <li><b>Check</b><span>A new model is only published if it still beats CAMS and "same as now", and is not clearly worse than yesterday's.</span></li>
+        <li><b>Publish and score</b><span>The forecast and its 80% range go live. Later, it is scored against what was measured.</span></li>
+      </ol>
+      <p class="note center">This repeats automatically every night with GitHub Actions. The code and every number on this page live in the open repository.</p>
+
+      <div class="two top">
+        <div>
+          <h3>What the model looks at</h3>
+          <p class="sub" id="shapSub">Average push of each input on the 24-hour forecast, in µg/m³. Bigger means more influence.</p>
+          <div id="shap" class="shap"></div>
+        </div>
+        <div>
+          <h3>Problems found and fixed</h3>
+          <p class="sub">An early version reported a near-perfect score. That score was a leak, so the project was rebuilt.</p>
+          <dl class="fixes">
+            <div><dt>Target leakage through two ratio features</dt><dd>The label moved to the future hour, and tests now fail if a feature can rebuild the answer.</dd></div>
+            <div><dt>Trained to copy CAMS, which misses Karachi's winter</dt><dd>The target is measured PM2.5. CAMS became an input and a benchmark.</dd></div>
+            <div><dt>One 80/20 split tested only summer</dt><dd>A 5-fold rolling backtest tests every season.</dd></div>
+            <div><dt>A recursive forecast came out flat</dt><dd>72 direct models, each with real forecast inputs.</dd></div>
+            <div><dt>A dead monitor feed shown as live</dt><dd>Stale readings are rejected, never shown as current.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="status" aria-labelledby="h-status">
+    <div class="wrap">
+      <h2 id="h-status">System status</h2>
+      <p class="sub" id="statusSub"></p>
+      <ul class="status" id="statusList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-h">Karachi Air</p>
+      <p>A forecast of measured PM2.5, with AQI computed from the US EPA breakpoints (revised May 2024). It is information, not medical advice.</p>
+    </div>
+    <div>
+      <p class="foot-h">Good to know</p>
+      <ul>
+        <li>Most monitors are low-cost optical sensors, which can over-read in humid air.</li>
+        <li>The forecast is built from data that is a few hours old, so "now" is an estimate.</li>
+        <li>One year of data and one winter so far.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Links</p>
+      <ul>
+        <li><a href="https://github.com/MufeedHaider/karachi-aqi-predictor" rel="noopener">Source code and pipeline</a></li>
+        <li><a href="https://karachi-aqi-predictor-8pjtbx9mwerlftrzvp3ckg.streamlit.app" rel="noopener">Full dashboard with the Urdu and English assistant</a></li>
+        <li><a href="https://www.linkedin.com/in/mufeed-zaidi" rel="noopener">Built by Mufeed Haider</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-src">Data: OpenAQ ground monitors, Open-Meteo (weather and Copernicus CAMS). Pipeline files are read live from the public repository.</p>
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/chat.js"></script>
+</body>
+</html>

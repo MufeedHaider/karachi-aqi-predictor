@@ -1,0 +1,36 @@
+# Netlify settings for the website and its assistant.
+# In Netlify: Site configuration -> Build & deploy -> Base directory = web
+# (this file lives inside web/, so Netlify reads it from there).
+
+[build]
+  publish = "."
+  # There is nothing to build: plain HTML, CSS and JS, plus one Function.
+  # Skip deploys when nothing inside web/ changed, so the nightly data commits
+  # (data/, models/) never use deploy credits. The first check lets a manual
+  # "Retry deploy" of an already-built commit through.
+  ignore = '[ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ] && exit 1; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF .'
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+
+# Files that are in the repo but are not part of the site.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tests/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true

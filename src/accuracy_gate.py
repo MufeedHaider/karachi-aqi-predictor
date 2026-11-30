@@ -78,6 +78,11 @@ def warnings(new):
     """Non-blocking checks, same shape as `evaluate`."""
     out = []
     lo, hi = COVERAGE_BAND
+    degraded = new.get("degraded_inputs") or []
+    out.append(("live inputs", not degraded,
+                "weather and CAMS forecasts both fresh" if not degraded else
+                f"no fresh {' or '.join(degraded)}: last observed values were "
+                "carried forward, so tonight's forecast is less reliable"))
     for h, m in sorted((new.get("intervals") or {}).items(), key=lambda kv: int(kv[0])):
         cov = m.get("coverage")
         if cov is not None:
@@ -129,6 +134,8 @@ def main():
         print(f"  [{'PASS' if ok else 'FAIL'}] {name:<26} {detail}")
     for name, ok, detail in warns:
         print(f"  [{'ok  ' if ok else 'WARN'}] {name:<26} {detail}")
+        if not ok and name == "live inputs":
+            print(f"::warning title=Degraded forecast inputs::{detail}")
 
     entry = registry_entry(new, checks, passed, overridden, warns)
     with open(REGISTRY, "a") as f:

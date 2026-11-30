@@ -162,13 +162,14 @@ def gemini_key():
     return key
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
-def cached_answer(question, forecast_anchor, _key):
-    """One API call per question per published forecast."""
+@st.cache_data(ttl=900, show_spinner=False)
+def cached_answer(question, forecast_anchor, hour, _key):
+    """One answer per question per published forecast per hour (the weather part
+    of the answer is live, so it should not be reused for longer than that)."""
     from analyst import GeminiLLM, ask
 
     a = ask(question, llm=GeminiLLM(api_key=_key))
-    return a.text, a.grounded
+    return a.text, a.grounded, a.source
 
 
 EXAMPLES = ["Aaj raat hawa kaisi hogi?",
@@ -189,18 +190,22 @@ def render_ask():
         question = st.text_input("Question", key="ask_q", label_visibility="collapsed",
                                  placeholder="Type a question and press Enter")
         if question:
-            with st.spinner("Checking the forecast..."):
+            with st.spinner("Checking the sky and the forecast..."):
                 try:
-                    text, grounded = cached_answer(
-                        question.strip(), str(fc_df["timestamp"].min()), key)
+                    text, grounded, source = cached_answer(
+                        question.strip(), str(fc_df["timestamp"].min()),
+                        pd.Timestamp.now(tz="Asia/Karachi").strftime("%Y-%m-%d %H"), key)
                 except Exception:
-                    text, grounded = None, False
+                    text, grounded, source = None, False, None
             if text is None:
                 st.warning("The assistant is unavailable right now. Please try again later.")
             else:
                 st.markdown(text)
-                st.caption("✓ Every number checked against the forecast data" if grounded
-                           else "Answer withheld: could not be verified")
+                if source == "facts":
+                    st.caption("Answered directly from the forecast data, because the "
+                               "language model was slow or unavailable.")
+                else:
+                    st.caption("✓ Every number, date and time checked against the forecast data")
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -498,6 +503,8 @@ elif page == "Scoreboard":
         table = daily.sort_values("issued_from", ascending=False).head(14).copy()
         table["Forecast from"] = table["issued_from"].dt.strftime("%a %d %b")
         table["Result"] = table["beat_cams"].map({True: "✓ beat CAMS", False: "✗ CAMS better"})
+        if "cams_available" in table:
+            table.loc[~table["cams_available"].astype(bool), "Result"] = "CAMS not available"
         table = table.round(2)
         st.dataframe(
             table[["Forecast from", "mae", "cams_mae", "persistence_mae", "observed_mean",

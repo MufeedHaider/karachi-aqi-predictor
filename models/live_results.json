@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T07:23:54.206596+00:00",
+  "generated_at": "2026-11-30T09:01:15.900700+00:00",
   "what": "published forecasts scored against later OpenAQ measurements",
   "n_forecasts_issued": 88,
   "n_forecasts_scored": 88,
@@ -8,58 +8,59 @@
     "1-6h": {
       "n_points": 528,
       "MAE": 6.976,
-      "cams_MAE": 22.647,
+      "cams_MAE": 21.706,
       "persistence_MAE": 9.512,
-      "skill_vs_cams": 0.692,
+      "skill_vs_cams": 0.687,
       "skill_vs_persistence": 0.267,
       "bias": -1.089
     },
     "7-12h": {
       "n_points": 528,
       "MAE": 9.14,
-      "cams_MAE": 21.75,
+      "cams_MAE": 20.153,
       "persistence_MAE": 14.516,
-      "skill_vs_cams": 0.58,
+      "skill_vs_cams": 0.581,
       "skill_vs_persistence": 0.37,
       "bias": -2.044
     },
     "13-24h": {
       "n_points": 1044,
       "MAE": 7.838,
-      "cams_MAE": 16.259,
+      "cams_MAE": 15.792,
       "persistence_MAE": 15.71,
-      "skill_vs_cams": 0.518,
+      "skill_vs_cams": 0.513,
       "skill_vs_persistence": 0.501,
       "bias": -1.331
     },
     "25-48h": {
       "n_points": 2076,
       "MAE": 10.052,
-      "cams_MAE": 20.366,
+      "cams_MAE": 19.819,
       "persistence_MAE": 16.609,
-      "skill_vs_cams": 0.506,
+      "skill_vs_cams": 0.513,
       "skill_vs_persistence": 0.395,
       "bias": -2.629
     },
     "49-72h": {
       "n_points": 2052,
       "MAE": 11.117,
-      "cams_MAE": 20.451,
+      "cams_MAE": 20.23,
       "persistence_MAE": 18.722,
-      "skill_vs_cams": 0.456,
+      "skill_vs_cams": 0.47,
       "skill_vs_persistence": 0.406,
       "bias": -2.661
     }
   },
   "median_publish_latency_hours": 6.1,
   "period": "2026-09-04 to 2026-11-30",
-  "days_beating_cams": "85 of 88",
+  "days_beating_cams": "81 of 84",
+  "n_forecasts_without_cams": 4,
   "overall": {
     "n_points": 6228,
     "MAE": 9.694,
-    "cams_MAE": 20.016,
+    "cams_MAE": 19.468,
     "persistence_MAE": 16.375,
-    "skill_vs_cams": 0.516,
+    "skill_vs_cams": 0.52,
     "skill_vs_persistence": 0.408,
     "bias": -2.242
   },

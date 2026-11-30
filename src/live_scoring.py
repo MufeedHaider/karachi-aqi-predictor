@@ -32,6 +32,9 @@ ARCHIVE_COLS = [
     "pm2_5_predicted", "pm2_5_p10", "pm2_5_p90", "cams_pm2_5",
 ]
 
+# A CAMS column this long with one repeated value is a carried-forward stand-in.
+FLAT_CAMS_HOURS = 48
+
 # Horizon buckets for reporting: enough rows per bucket to mean something.
 BUCKETS = [(1, 6), (7, 12), (13, 24), (25, 48), (49, 72)]
 
@@ -111,6 +114,22 @@ def append_forecast(forecast: pd.DataFrame, issued_at=None, path=ARCHIVE_PATH):
     return rows
 
 
+def mask_unavailable_cams(archive: pd.DataFrame) -> pd.DataFrame:
+    """Blank the CAMS column of forecasts that were published without a real one.
+
+    When Open-Meteo could not be reached, earlier versions carried the last CAMS
+    value forward and published it as if it were a 72-hour CAMS forecast. Real
+    CAMS never stays identical for 72 hours, so a forecast whose CAMS column has
+    a single value is one of those stand-ins. Scoring the model against it
+    would compare it with something CAMS never predicted.
+    """
+    a = archive.copy()
+    flat = a.groupby("anchor")["cams_pm2_5"].transform(
+        lambda c: c.notna().sum() >= FLAT_CAMS_HOURS and c.nunique() == 1)
+    a.loc[flat, "cams_pm2_5"] = np.nan
+    return a
+
+
 def _mae(a, b):
     return float(np.mean(np.abs(np.asarray(a, float) - np.asarray(b, float))))
 
@@ -123,6 +142,7 @@ def join(archive: pd.DataFrame, ground: pd.DataFrame) -> pd.DataFrame:
     a = archive.copy()
     for col in ["issued_at", "anchor", "timestamp"]:
         a[col] = pd.to_datetime(a[col])
+    a = mask_unavailable_cams(a)
 
     scored = a.merge(g, on="timestamp", how="inner")
     anchor_obs = g.rename(columns={"timestamp": "anchor", "observed": "persistence"})
@@ -148,12 +168,16 @@ def daily_scores(scored: pd.DataFrame) -> pd.DataFrame:
         "persistence_mae": g["pers_err"].mean(),
         "observed_mean": g["observed"].mean(),
     }).reset_index(drop=True)
-    day["beat_cams"] = day["mae"] < day["cams_mae"]
+    # Days without a real CAMS forecast are left out of the comparison, not
+    # counted as wins or losses.
+    day["cams_available"] = day["cams_mae"].notna()
+    day["beat_cams"] = (day["mae"] < day["cams_mae"]) & day["cams_available"]
     # running (pooled) MAE: every scored hour of every forecast so far
     sums = g[["err", "cams_err", "pers_err"]].sum().cumsum().reset_index(drop=True)
     n = g.size().cumsum().reset_index(drop=True)
+    n_cams = g["cams_err"].count().cumsum().reset_index(drop=True)
     day["running_mae"] = sums["err"] / n
-    day["running_cams_mae"] = sums["cams_err"] / n
+    day["running_cams_mae"] = sums["cams_err"] / n_cams.replace(0, np.nan)
     day["running_persistence_mae"] = sums["pers_err"] / n
     num = day.select_dtypes("number").columns
     day[num] = day[num].round(3)
@@ -186,7 +210,9 @@ def score(archive: pd.DataFrame, ground: pd.DataFrame) -> dict:
 
     out["period"] = f"{scored['timestamp'].min():%Y-%m-%d} to {scored['timestamp'].max():%Y-%m-%d}"
     daily = daily_scores(scored)
-    out["days_beating_cams"] = f"{int(daily['beat_cams'].sum())} of {len(daily)}"
+    with_cams = int(daily["cams_available"].sum())
+    out["days_beating_cams"] = f"{int(daily['beat_cams'].sum())} of {with_cams}"
+    out["n_forecasts_without_cams"] = int(len(daily) - with_cams)
     out["overall"] = _summary(scored)
 
     for lo, hi in BUCKETS:
@@ -208,14 +234,18 @@ def score(archive: pd.DataFrame, ground: pd.DataFrame) -> dict:
 
 def _summary(part: pd.DataFrame) -> dict:
     mae = _mae(part["pm2_5_predicted"], part["observed"])
-    cams = _mae(part["cams_pm2_5"], part["observed"])
     pers = _mae(part["persistence"], part["observed"])
+    # CAMS is compared on the hours that have a real CAMS forecast, and the
+    # model is measured on those same hours, so the skill is like for like.
+    has = part[part["cams_pm2_5"].notna()]
+    cams = _mae(has["cams_pm2_5"], has["observed"]) if len(has) else None
+    mae_c = _mae(has["pm2_5_predicted"], has["observed"]) if len(has) else None
     return {
         "n_points": int(len(part)),
         "MAE": round(mae, 3),
-        "cams_MAE": round(cams, 3),
+        "cams_MAE": round(cams, 3) if cams is not None else None,
         "persistence_MAE": round(pers, 3),
-        "skill_vs_cams": round(1 - mae / cams, 3) if cams > 0 else None,
+        "skill_vs_cams": round(1 - mae_c / cams, 3) if cams else None,
         "skill_vs_persistence": round(1 - mae / pers, 3) if pers > 0 else None,
         "bias": round(float((part["pm2_5_predicted"] - part["observed"]).mean()), 3),
     }

@@ -17,6 +17,7 @@ streamlit==1.58.0
 pandas==3.0.3
 plotly==6.8.0
 
-# Only used by the "Ask about the forecast" box, and only when a
-# GEMINI_API_KEY secret is set.
-google-genai==2.25.0
+# The "Ask the forecast" box calls Gemini over plain HTTPS (src/analyst.py), and
+# the live weather from Open-Meteo, so it needs requests and nothing else. It is
+# only active when a GEMINI_API_KEY secret is set.
+requests==2.34.2
