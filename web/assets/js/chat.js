@@ -66,7 +66,10 @@ function showAnswer(data) {
   const from = ageLabel(data.forecast_from);
   if (from) meta.append(node('span', null, from));
   li.append(meta);
-  const warns = Array.isArray(data.warnings) ? data.warnings.filter((w) => typeof w === 'string').slice(0, 3) : [];
+  // A warning the answer already says in its own text is not repeated underneath.
+  const warns = Array.isArray(data.warnings)
+    ? data.warnings.filter((w) => typeof w === 'string' && !data.answer.includes(w)).slice(0, 3)
+    : [];
   if (warns.length) {
     const ul = node('ul', 'msg-warn');
     warns.forEach((w) => ul.append(node('li', null, w)));
