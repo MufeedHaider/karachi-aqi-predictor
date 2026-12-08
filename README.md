@@ -23,17 +23,17 @@ The `web/` folder is a faster public website with the same assistant (see below)
 <!-- RESULTS:START -->
 | | |
 |---|---|
-| **Live forecasts scored** | 94 forecasts, 6,657 hours (2026-09-04 to 2026-12-07) |
-| **Live error (MAE)** | 10.69 µg/m³: **39% lower than persistence**, 52% lower than the CAMS forecast |
-| **Forecasts that beat CAMS** | 87 of 90 |
-| **Backtest** (5-fold rolling origin) | 25% lower MAE than persistence, 26% than seasonal naive, 54% than CAMS |
-| **80% prediction range** | held the measured value 78%–82% of the time in backtest, 73% over 4,785 live hours |
-| **Assistant eval** (39 questions) | 100% of final answers fully grounded, 100% used the right facts or declined correctly; verifier caught invented numbers in 1 first drafts |
-| **Verifier stress test** | caught 440 of 493 seeded wrong numbers (89%); blocked 0 of 500 correct ones |
-| **Unattended** | retrained every night for 3 nights in a row (since 04 Dec 2026) |
+| **Live forecasts scored** | 95 forecasts, 6,741 hours (2026-09-04 to 2026-12-08) |
+| **Live error (MAE)** | 11.11 µg/m³: **38% lower than persistence**, 52% lower than the CAMS forecast |
+| **Forecasts that beat CAMS** | 88 of 91 |
+| **Backtest** (5-fold rolling origin) | 24% lower MAE than persistence, 26% than seasonal naive, 53% than CAMS |
+| **80% prediction range** | held the measured value 78%–81% of the time in backtest, 73% over 4,869 live hours |
+| **Assistant eval** (39 questions) | 100% of final answers fully grounded, 87% used the right facts or declined correctly; verifier caught invented numbers in 1 first drafts |
+| **Verifier stress test** | caught 407 of 493 seeded wrong numbers (83%); blocked 0 of 500 correct ones |
+| **Unattended** | retrained every night for 4 nights in a row (since 04 Dec 2026) |
 | **Tests** | 159, run before every retrain and on every push |
 
-<sub>Updated automatically by the nightly job · 2026-12-07</sub>
+<sub>Updated automatically by the nightly job · 2026-12-08</sub>
 <!-- RESULTS:END -->
 
 Persistence ("PM2.5 stays as it is now") is the honest headline baseline.
