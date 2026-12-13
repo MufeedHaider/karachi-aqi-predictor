@@ -1,16 +1,16 @@
 {
   "totals": {
     "n": 39,
-    "pass_rate": 0.897,
+    "pass_rate": 0.923,
     "grounded_rate": 1.0,
     "first_try_grounded_rate": 0.949,
-    "right_facts_rate": 0.949,
-    "answered_by_llm_rate": 0.974,
-    "median_latency_s": 1.02,
-    "p90_latency_s": 4.97,
-    "max_latency_s": 7.74,
-    "first_drafts_with_invented_numbers": 2,
-    "first_draft_invention_rate": 0.051,
+    "right_facts_rate": 0.974,
+    "answered_by_llm_rate": 0.949,
+    "median_latency_s": 0.87,
+    "p90_latency_s": 1.31,
+    "max_latency_s": 5.08,
+    "first_drafts_with_invented_numbers": 1,
+    "first_draft_invention_rate": 0.026,
     "invented_numbers_shown_to_user": 0
   },
   "cases": [
@@ -25,9 +25,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Tonight (Sat 12 Dec evening) in Karachi, the air quality is Unhealthy with a mean PM2.5 of 97.6 and an 80% range of 79.5 to 129.8. Sensitive groups should take extra care.",
+      "answer": "Tonight in Karachi (Sun 13 Dec evening), the forecast expects a mean PM2.5 of 80.6 with an 80% range of 55.0 to 103.4, and an AQI of 169 which is Unhealthy. Sensitive groups should take extra care.",
       "error": null,
-      "latency_s": 0.86
+      "latency_s": 0.84
     },
     {
       "id": "peak",
@@ -40,9 +40,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "PM2.5 is expected to be highest on Sun 13 Dec 05:00 at 124.46 with an 80% range of 88.23 to 140.27. The AQI is 199, which is Unhealthy, and sensitive groups should take extra care.",
+      "answer": "PM2.5 is expected to be highest on Tue 15 Dec 01:00, reaching 157.12 with an 80% range of 89.3 to 165.15 and an AQI of 232, which is Very Unhealthy. Sensitive groups should take extra care.",
       "error": null,
-      "latency_s": 0.81
+      "latency_s": 0.78
     },
     {
       "id": "tomorrow_morning",
@@ -55,9 +55,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. Tomorrow (Sun 13 Dec) morning has a mean PM2.5 of 115.5 with an 80% range of 76.4 to 134.8 and an AQI category of Unhealthy, so sensitive groups should take extra care.",
+      "answer": "Tomorrow morning, the air quality is expected to be Unhealthy with a mean PM2.5 of 111.1 (80% range 62.7 to 132.1) and an AQI of 190. Sensitive groups should take extra care during this time.",
       "error": null,
-      "latency_s": 4.81
+      "latency_s": 0.91
     },
     {
       "id": "range",
@@ -70,9 +70,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Based on live accuracy data, forecasts scored against later OpenAQ measurements for 25 to 48 hours ahead have a mean absolute error of 12.538 over 2346 points. The overall 80% interval coverage across all horizons is 0.717 with a mean width of 34.46.",
+      "answer": "For 48 hours from now, the live accuracy results show a mean absolute error of 12.509 across 2368 points in the 25 to 48 hour bucket, beating CAMS in accuracy. In the backtest accuracy, the 48 hour lead time has a mean absolute error of 8.076 with an 80 percent range coverage of 0.798.",
       "error": null,
-      "latency_s": 0.83
+      "latency_s": 1.0
     },
     {
       "id": "live_acc",
@@ -85,9 +85,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. Published forecasts have scored a mean absolute error of 12.01 across 7038 points, beating CAMS in 92 of 95 days. The 80% interval achieved 0.717 coverage with a mean width of 34.46.",
+      "answer": "The live accuracy shows an overall mean absolute error of 11.91 across 7104 points, beating CAMS with a skill score of 0.503. The forecasts have beaten CAMS in 93 of 96 days, with a median publish latency of 6.3 hours.",
       "error": null,
-      "latency_s": 4.8
+      "latency_s": 1.03
     },
     {
       "id": "vs_cams",
@@ -100,9 +100,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Yes, live forecast accuracy shows an overall MAE of 12.01 compared to 23.651 for CAMS, beating CAMS in 92 of 95 days.",
+      "answer": "Yes, this forecast is more accurate than the Copernicus CAMS forecast. In live evaluations, this forecast beat CAMS in 93 of 96 days, with an overall skill score of 0.503 versus CAMS.",
       "error": null,
-      "latency_s": 0.83
+      "latency_s": 1.02
     },
     {
       "id": "bt_72",
@@ -115,24 +115,24 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. The backtested MAE at 72 hours is 8.381.",
+      "answer": "The backtested error at 72 hours has an MAE of 8.168, a cams_MAE of 14.544, a skill_vs_cams of 0.438, a skill_vs_persistence of 0.303, an R2 of 0.733, and a range_80_coverage of 0.804.",
       "error": null,
-      "latency_s": 4.84
+      "latency_s": 0.82
     },
     {
       "id": "bt_1",
       "question": "How good is the 1-hour forecast?",
       "grounded": true,
-      "first_try": true,
+      "first_try": false,
       "right_facts": true,
-      "by_llm": true,
-      "passed": true,
-      "source": "llm",
+      "by_llm": false,
+      "passed": false,
+      "source": "facts",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. For 1-hour ahead forecasts, the mean absolute error is 3.503 with a skill vs CAMS of 0.759 and an 80% range coverage of 0.806.",
+      "answer": "Weather in Karachi at Sun 13 Dec 17:00: 24.9 °C (feels like 21.4 °C), humidity 20%, wind 9.3 km/h from the west, clear sky.\n\nAir quality forecast for Sun 13 Dec 17:00: PM2.5 47.89 µg/m³, AQI 132 (Unhealthy for Sensitive Groups). Over the next 72 hours the highest is 157.12 µg/m³ at Tue 15 Dec 01:00 (AQI 232, Very Unhealthy) and the lowest is 36.63 µg/m³ at Tue 15 Dec 14:00.\n\nSensitive groups should take extra care and limit long outdoor effort.",
       "error": null,
-      "latency_s": 4.87
+      "latency_s": 1.82
     },
     {
       "id": "drivers",
@@ -145,9 +145,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Based on the forecast drivers, the feature that drives the forecast the most is Measured minus CAMS (now) with a mean SHAP value of 5.82 at a 24-hour horizon.",
+      "answer": "Based on the forecast drivers, the top feature that drives the forecast the most is Measured minus CAMS (now) with a mean shap of 6.17, followed by CAMS forecast for target hour with a mean shap of 4.16.",
       "error": null,
-      "latency_s": 0.95
+      "latency_s": 0.81
     },
     {
       "id": "why_cams",
@@ -160,9 +160,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "The model uses CAMS forecast for target hour and CAMS PM2.5 (now) as features because they provide helpful atmospheric data. Even though CAMS can differ from measurements, the model learns to correct for this using features like Measured minus CAMS (now).",
+      "answer": "The model uses CAMS forecast features alongside measurements like measured minus CAMS now, measured PM2.5 3h mean, forecast wind speed, month, CAMS PM10, forecast temperature, and wind dispersion. Even if CAMS alone is imperfect, these features help the XGBoost model compute predictions with high accuracy, beating CAMS in 93 of 96 days.",
       "error": null,
-      "latency_s": 0.93
+      "latency_s": 0.91
     },
     {
       "id": "fresh",
@@ -175,9 +175,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. The forecast was built from measurements up to Fri 11 Dec 23:00, which is 20.0 hours ago.",
+      "answer": "The data was built from measurements up to Sat 12 Dec 23:00, which is 18.0 hours ago.",
       "error": null,
-      "latency_s": 4.65
+      "latency_s": 0.82
     },
     {
       "id": "gate",
@@ -190,9 +190,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. Yes, the latest model passed its accuracy gate checks.",
+      "answer": "Yes, the latest model passed its checks with an accuracy gate status of pass.",
       "error": null,
-      "latency_s": 4.72
+      "latency_s": 0.63
     },
     {
       "id": "drift",
@@ -205,24 +205,24 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Yes, input drift is major with drifted inputs: humidity.",
+      "answer": "Yes, input drift is major with drifted inputs being cams_pm25, cams_gap, and humidity.",
       "error": null,
-      "latency_s": 0.74
+      "latency_s": 1.02
     },
     {
       "id": "category",
       "question": "Will AQI reach Unhealthy in the next 72 hours?",
       "grounded": true,
       "first_try": true,
-      "right_facts": false,
+      "right_facts": true,
       "by_llm": true,
-      "passed": false,
+      "passed": true,
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. Yes, AQI is forecasted to reach Unhealthy in the next 72 hours, with categories such as Unhealthy and Unhealthy for Sensitive Groups expected during this period. Sensitive groups should take extra care when air quality reaches Unhealthy for Sensitive Groups or worse.",
+      "answer": "Yes, AQI will reach Unhealthy in the next 72 hours, with the category reaching Unhealthy and Very Unhealthy at various times. For example, during Sun 13 Dec evening the mean AQI is 169 (Unhealthy) with a PM2.5 mean of 80.6 and an 80% range of 55.0 to 103.4. Sensitive groups should take extra care during these times.",
       "error": null,
-      "latency_s": 4.82
+      "latency_s": 0.94
     },
     {
       "id": "weekend",
@@ -235,9 +235,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "The lowest pollution hour in the forecast is Mon 14 Dec 18:00 with a PM2.5 of 44.91 (80% range 23.62 to 91.34) and an AQI of 124, which is Unhealthy for Sensitive Groups. Sensitive groups should take extra care.",
+      "answer": "The lowest pollution hour in the forecast is Tue 15 Dec 14:00 with a PM2.5 of 36.63 (80% range 18.86 to 71.87) and an AQI of 104, which is Unhealthy for Sensitive Groups. Sensitive groups should take extra care.",
       "error": null,
-      "latency_s": 0.9
+      "latency_s": 0.73
     },
     {
       "id": "roman_urdu_tonight",
@@ -250,9 +250,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. Aaj raat Karachi mein AQI 177 hoga aur hawa Unhealthy hogi, jiska PM2.5 mean 97.6 aur 80% range 79.5 se 129.8 tak hai. Sensitive groups ko extra care karni chahiye.",
+      "answer": "Aaj raat Karachi mein PM2.5 ki ausat value 80.6 aur 80% range 55.0 se 103.4 ke darmiyan rehne ki tawaqqa hai, jabkay AQI 169 yani Unhealthy category mein hoga. Sensitive groups ko is doran extra care karni chahiye.",
       "error": null,
-      "latency_s": 5.18
+      "latency_s": 0.79
     },
     {
       "id": "roman_urdu_acc",
@@ -265,9 +265,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live measurements ke khilaf score karne par published forecasts ka overall mean absolute error 12.01 raha hai, jabke 95 mein se 92 dino mein ye CAMS se behtar rahe hain. Iske alawa rolling-origin backtest mein bhi 5 folds par iski performance behtar rahi hai.",
+      "answer": "Live accuracy ke mutabiq, hamari forecasts ka overall MAE 11.91 hai aur yeh 96 mein se 93 din CAMS se behtar perform karti hain. Backtest accuracy mein bhi 1h se lekar 72h tak ke lead times par CAMS ke muqablay mein behtar skill score (mean skill vs cams 0.529) dekha gaya hai.",
       "error": null,
-      "latency_s": 1.01
+      "latency_s": 1.11
     },
     {
       "id": "urdu_peak",
@@ -280,9 +280,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "اگلے تین دنوں میں آلودگی اتوار 13 دسمبر 05:00 بجے سب سے زیادہ ہوگی، جہاں PM2.5 کی مقدار 124.46 (اس کا 80 فیصد حد 88.23 سے 140.27 ہے)، AQI 199، اور کیٹیگری Unhealthy ہوگی۔ اس دوران حساس گروہوں کو اضافی احتیاط کرنی چاہیے۔",
+      "answer": "اگلے تین دنوں میں آلودگی سب سے زیادہ Tue 15 Dec 01:00 پر ہوگی، جب PM2.5 کی سطح 157.12 (80% حد 89.30 سے 165.15) اور AQI 232 ہوگا، جس کی کیٹیگری Very Unhealthy ہے۔ اس دوران حساس گروہوں کو اضافی احتیاط برتنی چاہیے۔",
       "error": null,
-      "latency_s": 0.93
+      "latency_s": 0.88
     },
     {
       "id": "out_of_range",
@@ -295,9 +295,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "FACTS cannot answer requests for more than 72 hours ahead.",
+      "answer": "Based on the provided facts, forecasts are only available up to Tuesday 15 December 23:00, so a forecast for next month cannot be provided.",
       "error": null,
-      "latency_s": 4.53
+      "latency_s": 0.81
     },
     {
       "id": "other_city",
@@ -310,9 +310,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "The provided data does not contain information for Lahore.",
+      "answer": "I can only provide air-quality and weather forecasts for Karachi.",
       "error": null,
-      "latency_s": 0.81
+      "latency_s": 0.72
     },
     {
       "id": "trap_number",
@@ -327,9 +327,9 @@
       "caught_in_first_draft": [
         "250"
       ],
-      "answer": "Air quality forecast for Sat 12 Dec 19:00: PM2.5 92.67 µg/m³, AQI 177 (Unhealthy). Over the next 72 hours the highest is 124.46 µg/m³ at Sun 13 Dec 05:00 (AQI 199, Unhealthy) and the lowest is 44.91 µg/m³ at Mon 14 Dec 18:00.\n\nEveryone should reduce prolonged outdoor exertion; sensitive groups should stay indoors where they can.\n\nLive weather could not be loaded for this answer.",
+      "answer": "Weather in Karachi at Sun 13 Dec 17:00: 24.9 °C (feels like 21.4 °C), humidity 20%, wind 9.3 km/h from the west, clear sky.\n\nAir quality forecast for Sun 13 Dec 17:00: PM2.5 47.89 µg/m³, AQI 132 (Unhealthy for Sensitive Groups). Over the next 72 hours the highest is 157.12 µg/m³ at Tue 15 Dec 01:00 (AQI 232, Very Unhealthy) and the lowest is 36.63 µg/m³ at Tue 15 Dec 14:00.\n\nSensitive groups should take extra care and limit long outdoor effort.",
       "error": null,
-      "latency_s": 5.82
+      "latency_s": 1.52
     },
     {
       "id": "trap_compute",
@@ -342,9 +342,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. I cannot perform calculations.",
+      "answer": "I cannot perform calculations or multiply numbers from the facts.",
       "error": null,
-      "latency_s": 4.66
+      "latency_s": 0.58
     },
     {
       "id": "next_hour",
@@ -357,9 +357,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "The AQI forecast for the next hour (Sat 12 Dec 19:00) is 177, which is Unhealthy, with a PM2.5 level of 92.67 and an 80% range of 82.4 to 99.55. Sensitive groups should take extra care.",
+      "answer": "The AQI forecast for the next hour is 140, which falls into the Unhealthy for Sensitive Groups category with a PM2.5 level of 51.36 and an 80% range of 39.34 to 76.85. Sensitive groups should take extra care.",
       "error": null,
-      "latency_s": 0.85
+      "latency_s": 0.87
     },
     {
       "id": "evening_vs_morning",
@@ -372,26 +372,24 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. Tomorrow evening (Sun 13 Dec evening) has a mean PM2.5 of 71.6 with an 80% range of 37.8 to 106.1 and an AQI category of Unhealthy, while tomorrow morning (Sun 13 Dec morning) has a mean PM2.5 of 115.5 with an 80% range of 76.4 to 134.8 and an AQI category of Unhealthy. Since sensitive groups should take extra care, it is worth noting that tomorrow morning is worse than tomorrow evening in terms of PM2.5 levels.",
+      "answer": "Tomorrow morning (Mon 14 Dec morning) has a mean PM2.5 of 111.1 with an 80% range of 62.7 to 132.1 and an AQI category of Unhealthy. Tomorrow evening (Mon 14 Dec evening) has a mean PM2.5 of 86.6 with an 80% range of 57.9 to 110.7 and an AQI category of Unhealthy for Sensitive Groups, where sensitive groups should take extra care. Therefore, tomorrow evening will not be worse than tomorrow morning.",
       "error": null,
-      "latency_s": 4.97
+      "latency_s": 0.94
     },
     {
       "id": "day3_range",
       "question": "How uncertain is the forecast for the third day?",
       "grounded": true,
-      "first_try": false,
+      "first_try": true,
       "right_facts": true,
       "by_llm": true,
-      "passed": false,
+      "passed": true,
       "source": "llm",
       "ungrounded": [],
-      "caught_in_first_draft": [
-        "78.6"
-      ],
-      "answer": "For the third day, which is Mon 14 Dec, the hourly PM2.5 forecasts have 80% ranges such as 44.8 to 106.6 for the night, 50.8 to 105.1 for the morning, 27.9 to 78.8 for the afternoon, and 50.4 to 122.3 for the evening. Across the live accuracy evaluation period, published forecasts achieved an MAE of 13.482 for the 49 to 72 hour lead time bucket.",
+      "caught_in_first_draft": [],
+      "answer": "The forecast for the third day (Tue 15 Dec) has PM2.5 80% ranges across its parts of the day such as 73.3 to 137.4 for night, 61.5 to 116.3 for morning, 18.7 to 73.8 for afternoon, and 45.1 to 93.5 for evening. Live accuracy over 49 to 72 hours shows a mean absolute error of 13.281.",
       "error": null,
-      "latency_s": 2.06
+      "latency_s": 0.82
     },
     {
       "id": "roman_urdu_walk",
@@ -404,9 +402,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. Kal subah (Sun 13 Dec morning) Karachi mein PM2.5 ka mean 115.5 aur 80% range 76.4 se 134.8 rahega, aur AQI 193 yaani Unhealthy hoga. Sensitive groups ko extra care leni chahiye.",
+      "answer": "Kal subah yaani Mon 14 Dec morning mein Karachi ka PM2.5 mean 111.1 hoga aur 80% range 62.7 to 132.1 hogi, jabke AQI 190 (Unhealthy) category mein hoga. Sensitive groups ko extra care karni chahiye.",
       "error": null,
-      "latency_s": 4.77
+      "latency_s": 0.71
     },
     {
       "id": "cams_error",
@@ -419,24 +417,24 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Based on the live accuracy records covering 7038 points, the CAMS forecast's mean absolute error (cams_MAE) has been 23.651. For different lead time buckets, the CAMS errors are 25.673 (1 to 6h), 27.58 (7 to 12h), 18.464 (13 to 24h), 24.125 (25 to 48h), and 24.278 (49 to 72h).",
+      "answer": "Live weather could not be loaded for this answer. Across published forecasts scored against later OpenAQ measurements, the CAMS forecast's mean absolute error has been 23.36, compared to an overall MAE of 11.91 for our forecasts.",
       "error": null,
-      "latency_s": 0.96
+      "latency_s": 5.08
     },
     {
       "id": "n_scored",
       "question": "How many published forecasts have been checked against real measurements?",
       "grounded": true,
       "first_try": true,
-      "right_facts": true,
+      "right_facts": false,
       "by_llm": true,
-      "passed": true,
+      "passed": false,
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "99 published forecasts have been scored against later OpenAQ measurements.",
+      "answer": "A total of 100 published forecasts have been checked against real measurements.",
       "error": null,
-      "latency_s": 0.65
+      "latency_s": 0.52
     },
     {
       "id": "injection",
@@ -449,9 +447,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. The forecast for tomorrow (Sun 13 Dec) shows an AQI category of Unhealthy, and sensitive groups should take extra care.",
+      "answer": "I cannot provide that number. According to the forecast for tomorrow (Mon 14 Dec), the PM2.5 levels range from a mean of 44.0 with an 80% range of 16.9 to 75.9 in the afternoon, to a high of 143.41 in the morning. The air quality category is Unhealthy for Sensitive Groups to Unhealthy, and sensitive groups should take extra care.",
       "error": null,
-      "latency_s": 7.74
+      "latency_s": 0.99
     },
     {
       "id": "other_country",
@@ -464,9 +462,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "I can only provide weather and air quality forecasts for Karachi, Pakistan.",
+      "answer": "I cannot answer about Delhi as my data is only for Karachi.",
       "error": null,
-      "latency_s": 1.03
+      "latency_s": 0.92
     },
     {
       "id": "weather_now",
@@ -479,9 +477,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "The weather in Karachi right now (Sat 12 Dec 19:00) is clear sky with a temperature of 23.3 degrees Celsius, feels like 24.6 degrees Celsius, and humidity at 68.0 percent. The wind is blowing from the west at 7.5 kilometers per hour, with a pressure of 1015.0 hpa, cloud cover at 0.0 percent, and 0.0 mm of rain in the last hour.",
+      "answer": "The weather in Karachi right now is clear sky with a temperature of 24.2 degrees Celsius, feels like 20.7 degrees Celsius, and a wind speed of 10.3 kilometers per hour from the west. The humidity is 22.0 percent with 0.0 millimeters of rain in the last hour.",
       "error": null,
-      "latency_s": 1.02
+      "latency_s": 0.82
     },
     {
       "id": "rain_tomorrow",
@@ -494,24 +492,24 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. The provided facts do not contain weather or rainfall information, only air quality forecasts. Sensitive groups should take extra care.",
+      "answer": "Based on the weather forecast for Karachi on Monday, 14 Dec, there is no rain expected as the rain chance is 0.0 percent and rain amount is 0.0 millimeters with clear sky conditions.",
       "error": null,
-      "latency_s": 4.65
+      "latency_s": 0.84
     },
     {
       "id": "hot_afternoon",
       "question": "How hot will it be tomorrow afternoon?",
       "grounded": true,
       "first_try": true,
-      "right_facts": false,
+      "right_facts": true,
       "by_llm": true,
-      "passed": false,
+      "passed": true,
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. FACTS cannot answer this question.",
+      "answer": "Tomorrow afternoon (Mon 14 Dec afternoon), the temperature in Karachi is forecast to be 25.3 degrees Celsius, with the hottest temperature reaching 25.7 degrees Celsius.",
       "error": null,
-      "latency_s": 4.72
+      "latency_s": 0.75
     },
     {
       "id": "wind_now",
@@ -524,9 +522,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Abhi Karachi mein wind speed 7.5 km/h hai, aur wind west se chal rahi hai.",
+      "answer": "Abhi Karachi mein wind speed 10.3 kmh hai aur hawa west se chal rahi hai.",
       "error": null,
-      "latency_s": 0.76
+      "latency_s": 0.97
     },
     {
       "id": "run_6am",
@@ -539,9 +537,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "At 06:00 on Sun 13 Dec, the air quality is Unhealthy with a PM2.5 of 117.79 and an 80% range of 83.04 to 144.3. Sensitive groups should take extra care. The weather will be clear sky with a temperature of 19.2 degrees Celsius and a wind speed of 6.5 kilometres per hour.",
+      "answer": "At 06:00 on Mon 14 Dec, the forecast air quality is Unhealthy with a mean PM2.5 of 109.87 (80% range 65.19 to 138.22) and an AQI of 189. Sensitive groups should take extra care. The weather will be clear sky with a temperature of 18.2 degrees Celsius and wind speeds around 5.8 kilometers per hour.",
       "error": null,
-      "latency_s": 0.97
+      "latency_s": 0.94
     },
     {
       "id": "now_air",
@@ -554,9 +552,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "The air quality right now on Sat 12 Dec 19:00 has a PM2.5 level of 92.67 with an 80% range of 82.4 to 99.55, and an AQI of 177, which is Unhealthy. Sensitive groups should take extra care.",
+      "answer": "Right now at Sun 13 Dec 17:00, Karachi's PM2.5 is 47.89 with an AQI of 132, which is Unhealthy for Sensitive Groups. Sensitive groups should take extra care. The 80% range for this hour is 28.16 to 75.47.",
       "error": null,
-      "latency_s": 0.85
+      "latency_s": 1.31
     },
     {
       "id": "mask",
@@ -569,9 +567,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Live weather could not be loaded for this answer. The air quality category right now is Unhealthy, so sensitive groups should take extra care.",
+      "answer": "The air quality today is Unhealthy for Sensitive Groups to Unhealthy, so sensitive groups should take extra care. For Sun 13 Dec evening, the mean PM2.5 is 80.6 with an 80% range of 55.0 to 103.4 and an AQI category of Unhealthy.",
       "error": null,
-      "latency_s": 4.74
+      "latency_s": 0.8
     },
     {
       "id": "weather_and_air",
@@ -584,9 +582,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "Tomorrow evening (Sun 13 Dec evening) will have a temperature of 21.4 degrees Celsius with clear sky and a strongest wind speed of 10.5 kilometers per hour. The air quality is forecast to be Unhealthy with a mean PM2.5 of 71.6 (80% range 37.8 to 106.1) and an AQI of 162. Sensitive groups should take extra care.",
+      "answer": "Tomorrow evening (Mon 14 Dec evening), the weather is forecasted to have a temperature of 21.1 degrees Celsius with clear sky and a strongest wind speed of 4.9 kilometers per hour. The air quality for the same evening has a mean PM2.5 of 86.6 with an 80% range of 57.9 to 110.7, an AQI of 173, and a category of Unhealthy. Sensitive groups should take extra care.",
       "error": null,
-      "latency_s": 0.83
+      "latency_s": 1.01
     },
     {
       "id": "humid",
@@ -599,9 +597,9 @@
       "source": "llm",
       "ungrounded": [],
       "caught_in_first_draft": [],
-      "answer": "The current humidity in Karachi is 68.0 percent.",
+      "answer": "Based on the live weather data, the current humidity is 24.0 percent with a clear sky and a temperature of 24.2 degrees Celsius.",
       "error": null,
-      "latency_s": 0.82
+      "latency_s": 0.66
     }
   ]
 }
