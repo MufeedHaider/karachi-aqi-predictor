@@ -4,22 +4,22 @@
     {
       "name": "beats CAMS",
       "passed": true,
-      "detail": "mean skill vs CAMS +53.2%"
+      "detail": "mean skill vs CAMS +53.0%"
     },
     {
       "name": "beats persistence",
       "passed": true,
-      "detail": "mean skill vs persistence +26.2%"
+      "detail": "mean skill vs persistence +25.6%"
     },
     {
       "name": "no regression vs CAMS",
       "passed": true,
-      "detail": "+52.8% -> +53.2% (drop -0.4%, limit 5%)"
+      "detail": "+53.2% -> +53.0% (drop +0.2%, limit 5%)"
     },
     {
       "name": "no regression at 24h",
       "passed": true,
-      "detail": "MAE 7.74 -> 7.78 (+0.6%, limit 15%)"
+      "detail": "MAE 7.78 -> 7.75 (-0.4%, limit 15%)"
     }
   ],
   "warnings": [
@@ -31,37 +31,37 @@
     {
       "name": "interval coverage 1h",
       "passed": true,
-      "detail": "80.0% (target 80%, warn outside 70%-90%)"
+      "detail": "79.9% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 3h",
       "passed": true,
-      "detail": "79.0% (target 80%, warn outside 70%-90%)"
+      "detail": "79.2% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 6h",
       "passed": true,
-      "detail": "77.1% (target 80%, warn outside 70%-90%)"
+      "detail": "78.5% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 12h",
       "passed": true,
-      "detail": "77.7% (target 80%, warn outside 70%-90%)"
+      "detail": "77.2% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 24h",
       "passed": true,
-      "detail": "82.5% (target 80%, warn outside 70%-90%)"
+      "detail": "79.9% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 48h",
       "passed": true,
-      "detail": "80.2% (target 80%, warn outside 70%-90%)"
+      "detail": "80.5% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 72h",
       "passed": true,
-      "detail": "79.0% (target 80%, warn outside 70%-90%)"
+      "detail": "79.6% (target 80%, warn outside 70%-90%)"
     }
   ]
 }
