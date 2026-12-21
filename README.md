@@ -23,17 +23,17 @@ The `web/` folder is a faster public website with the same assistant (see below)
 <!-- RESULTS:START -->
 | | |
 |---|---|
-| **Live forecasts scored** | 107 forecasts, 7,584 hours (2026-09-04 to 2026-12-20) |
-| **Live error (MAE)** | 12.77 µg/m³: **38% lower than persistence**, 51% lower than the CAMS forecast |
+| **Live forecasts scored** | 107 forecasts, 7,632 hours (2026-09-04 to 2026-12-20) |
+| **Live error (MAE)** | 12.82 µg/m³: **38% lower than persistence**, 51% lower than the CAMS forecast |
 | **Forecasts that beat CAMS** | 100 of 103 |
-| **Backtest** (5-fold rolling origin) | 27% lower MAE than persistence, 32% than seasonal naive, 54% than CAMS |
-| **80% prediction range** | held the measured value 76%–82% of the time in backtest, 71% over 5,712 live hours |
-| **Assistant eval** (39 questions) | 100% of final answers fully grounded, 95% used the right facts or declined correctly; verifier caught invented numbers in 2 first drafts |
-| **Verifier stress test** | caught 443 of 493 seeded wrong numbers (90%); blocked 0 of 500 correct ones |
-| **Unattended** | retrained every night for 16 nights in a row (since 04 Dec 2026) |
+| **Backtest** (5-fold rolling origin) | 28% lower MAE than persistence, 32% than seasonal naive, 55% than CAMS |
+| **80% prediction range** | held the measured value 76%–80% of the time in backtest, 71% over 5,760 live hours |
+| **Assistant eval** (39 questions) | 100% of final answers fully grounded, 95% used the right facts or declined correctly; verifier caught invented numbers in 0 first drafts |
+| **Verifier stress test** | caught 438 of 493 seeded wrong numbers (89%); blocked 0 of 500 correct ones |
+| **Unattended** | retrained every night for 17 nights in a row (since 04 Dec 2026) |
 | **Tests** | 159, run before every retrain and on every push |
 
-<sub>Updated automatically by the nightly job · 2026-12-20</sub>
+<sub>Updated automatically by the nightly job · 2026-12-21</sub>
 <!-- RESULTS:END -->
 
 Persistence ("PM2.5 stays as it is now") is the honest headline baseline.
