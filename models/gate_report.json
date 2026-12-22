@@ -9,17 +9,17 @@
     {
       "name": "beats persistence",
       "passed": true,
-      "detail": "mean skill vs persistence +27.8%"
+      "detail": "mean skill vs persistence +27.9%"
     },
     {
       "name": "no regression vs CAMS",
       "passed": true,
-      "detail": "+54.1% -> +54.8% (drop -0.7%, limit 5%)"
+      "detail": "+54.8% -> +54.8% (drop +0.0%, limit 5%)"
     },
     {
       "name": "no regression at 24h",
       "passed": true,
-      "detail": "MAE 7.99 -> 8.11 (+1.5%, limit 15%)"
+      "detail": "MAE 8.11 -> 8.20 (+1.1%, limit 15%)"
     }
   ],
   "warnings": [
@@ -31,37 +31,37 @@
     {
       "name": "interval coverage 1h",
       "passed": true,
-      "detail": "79.6% (target 80%, warn outside 70%-90%)"
+      "detail": "80.8% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 3h",
       "passed": true,
-      "detail": "78.8% (target 80%, warn outside 70%-90%)"
+      "detail": "78.4% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 6h",
       "passed": true,
-      "detail": "77.0% (target 80%, warn outside 70%-90%)"
+      "detail": "78.4% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 12h",
       "passed": true,
-      "detail": "77.2% (target 80%, warn outside 70%-90%)"
+      "detail": "76.8% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 24h",
       "passed": true,
-      "detail": "79.3% (target 80%, warn outside 70%-90%)"
+      "detail": "79.1% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 48h",
       "passed": true,
-      "detail": "77.2% (target 80%, warn outside 70%-90%)"
+      "detail": "77.9% (target 80%, warn outside 70%-90%)"
     },
     {
       "name": "interval coverage 72h",
       "passed": true,
-      "detail": "75.6% (target 80%, warn outside 70%-90%)"
+      "detail": "76.3% (target 80%, warn outside 70%-90%)"
     }
   ]
 }
