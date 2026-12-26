@@ -1,41 +1,41 @@
 {
   "what": "verifier tested on real tool outputs with seeded wrong numbers",
-  "true_values": 459,
+  "true_values": 456,
   "correct_answers_tested": 500,
   "correct_answers_wrongly_blocked": 0,
-  "wrong_answers_tested": 490,
+  "wrong_answers_tested": 495,
   "wrong_answers_caught": 406,
-  "catch_rate": 0.829,
+  "catch_rate": 0.82,
   "by_error_size": {
     "2%": {
-      "tested": 94,
-      "caught": 83,
-      "collisions": 11,
-      "catch_rate": 0.883
+      "tested": 102,
+      "caught": 87,
+      "collisions": 15,
+      "catch_rate": 0.853
     },
     "5%": {
-      "tested": 129,
-      "caught": 113,
-      "collisions": 16,
-      "catch_rate": 0.876
+      "tested": 125,
+      "caught": 103,
+      "collisions": 22,
+      "catch_rate": 0.824
     },
     "10%": {
-      "tested": 99,
-      "caught": 77,
-      "collisions": 22,
-      "catch_rate": 0.778
+      "tested": 100,
+      "caught": 81,
+      "collisions": 19,
+      "catch_rate": 0.81
     },
     "25%": {
-      "tested": 83,
-      "caught": 64,
-      "collisions": 19,
-      "catch_rate": 0.771
+      "tested": 82,
+      "caught": 67,
+      "collisions": 15,
+      "catch_rate": 0.817
     },
     "50%": {
-      "tested": 85,
-      "caught": 69,
-      "collisions": 16,
-      "catch_rate": 0.812
+      "tested": 86,
+      "caught": 68,
+      "collisions": 18,
+      "catch_rate": 0.791
     }
   },
   "note": "misses are collisions: the wrong number equals another true value in the data"
