@@ -23,17 +23,17 @@ The `web/` folder is a faster public website with the same assistant (see below)
 <!-- RESULTS:START -->
 | | |
 |---|---|
-| **Live forecasts scored** | 113 forecasts, 8,019 hours (2026-09-04 to 2026-12-26) |
-| **Live error (MAE)** | 13.43 µg/m³: **38% lower than persistence**, 49% lower than the CAMS forecast |
-| **Forecasts that beat CAMS** | 105 of 109 |
-| **Backtest** (5-fold rolling origin) | 27% lower MAE than persistence, 32% than seasonal naive, 53% than CAMS |
-| **80% prediction range** | held the measured value 72%–80% of the time in backtest, 71% over 6,147 live hours |
+| **Live forecasts scored** | 114 forecasts, 8,091 hours (2026-09-04 to 2026-12-27) |
+| **Live error (MAE)** | 13.60 µg/m³: **37% lower than persistence**, 48% lower than the CAMS forecast |
+| **Forecasts that beat CAMS** | 104 of 110 |
+| **Backtest** (5-fold rolling origin) | 26% lower MAE than persistence, 31% than seasonal naive, 53% than CAMS |
+| **80% prediction range** | held the measured value 72%–80% of the time in backtest, 71% over 6,219 live hours |
 | **Assistant eval** (39 questions) | 100% of final answers fully grounded, 97% used the right facts or declined correctly; verifier caught invented numbers in 2 first drafts |
-| **Verifier stress test** | caught 406 of 495 seeded wrong numbers (82%); blocked 0 of 500 correct ones |
-| **Unattended** | retrained every night for 22 nights in a row (since 04 Dec 2026) |
+| **Verifier stress test** | caught 419 of 494 seeded wrong numbers (85%); blocked 0 of 500 correct ones |
+| **Unattended** | retrained every night for 23 nights in a row (since 04 Dec 2026) |
 | **Tests** | 159, run before every retrain and on every push |
 
-<sub>Updated automatically by the nightly job · 2026-12-26</sub>
+<sub>Updated automatically by the nightly job · 2026-12-27</sub>
 <!-- RESULTS:END -->
 
 Persistence ("PM2.5 stays as it is now") is the honest headline baseline.
