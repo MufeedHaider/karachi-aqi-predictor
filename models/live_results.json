@@ -1,72 +1,72 @@
 {
-  "generated_at": "2026-12-27T05:05:29.398177+00:00",
+  "generated_at": "2026-12-28T05:38:01.736319+00:00",
   "what": "published forecasts scored against later OpenAQ measurements",
-  "n_forecasts_issued": 114,
-  "n_forecasts_scored": 114,
-  "n_points": 8091,
+  "n_forecasts_issued": 115,
+  "n_forecasts_scored": 115,
+  "n_points": 8166,
   "buckets": {
     "1-6h": {
-      "n_points": 684,
-      "MAE": 9.461,
-      "cams_MAE": 28.19,
-      "persistence_MAE": 11.613,
+      "n_points": 690,
+      "MAE": 9.454,
+      "cams_MAE": 28.184,
+      "persistence_MAE": 11.848,
       "skill_vs_cams": 0.671,
-      "skill_vs_persistence": 0.185,
-      "bias": -0.824
+      "skill_vs_persistence": 0.202,
+      "bias": -0.588
     },
     "7-12h": {
-      "n_points": 681,
-      "MAE": 13.847,
-      "cams_MAE": 29.673,
-      "persistence_MAE": 19.326,
-      "skill_vs_cams": 0.55,
-      "skill_vs_persistence": 0.284,
-      "bias": -3.481
+      "n_points": 688,
+      "MAE": 13.904,
+      "cams_MAE": 29.442,
+      "persistence_MAE": 19.627,
+      "skill_vs_cams": 0.544,
+      "skill_vs_persistence": 0.292,
+      "bias": -3.093
     },
     "13-24h": {
-      "n_points": 1356,
-      "MAE": 11.062,
-      "cams_MAE": 19.872,
-      "persistence_MAE": 20.762,
-      "skill_vs_cams": 0.473,
+      "n_points": 1368,
+      "MAE": 11.132,
+      "cams_MAE": 19.789,
+      "persistence_MAE": 20.886,
+      "skill_vs_cams": 0.467,
       "skill_vs_persistence": 0.467,
-      "bias": -0.444
+      "bias": -0.235
     },
     "25-48h": {
-      "n_points": 2697,
-      "MAE": 14.101,
-      "cams_MAE": 26.266,
-      "persistence_MAE": 22.685,
-      "skill_vs_cams": 0.47,
-      "skill_vs_persistence": 0.378,
-      "bias": -2.854
+      "n_points": 2722,
+      "MAE": 14.14,
+      "cams_MAE": 26.186,
+      "persistence_MAE": 22.631,
+      "skill_vs_cams": 0.467,
+      "skill_vs_persistence": 0.375,
+      "bias": -2.69
     },
     "49-72h": {
-      "n_points": 2673,
-      "MAE": 15.368,
-      "cams_MAE": 26.688,
-      "persistence_MAE": 24.32,
-      "skill_vs_cams": 0.434,
-      "skill_vs_persistence": 0.368,
-      "bias": -3.519
+      "n_points": 2698,
+      "MAE": 15.494,
+      "cams_MAE": 26.605,
+      "persistence_MAE": 24.258,
+      "skill_vs_cams": 0.427,
+      "skill_vs_persistence": 0.361,
+      "bias": -3.224
     }
   },
   "median_publish_latency_hours": 6.3,
-  "period": "2026-09-04 to 2026-12-27",
-  "days_beating_cams": "104 of 110",
+  "period": "2026-09-04 to 2026-12-28",
+  "days_beating_cams": "106 of 111",
   "n_forecasts_without_cams": 4,
   "overall": {
-    "n_points": 8091,
-    "MAE": 13.597,
-    "cams_MAE": 25.792,
-    "persistence_MAE": 21.684,
-    "skill_vs_cams": 0.484,
-    "skill_vs_persistence": 0.373,
-    "bias": -2.551
+    "n_points": 8166,
+    "MAE": 13.668,
+    "cams_MAE": 25.705,
+    "persistence_MAE": 21.712,
+    "skill_vs_cams": 0.479,
+    "skill_vs_persistence": 0.371,
+    "bias": -2.311
   },
   "interval_80": {
-    "n_points": 6219,
-    "coverage": 0.708,
-    "mean_width": 38.75
+    "n_points": 6294,
+    "coverage": 0.709,
+    "mean_width": 39.15
   }
 }
