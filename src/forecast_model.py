@@ -147,6 +147,14 @@ def _aligned_future(path, anchor, columns):
     return frame.set_index("horizon")[available] if not frame.empty else None
 
 
+def _covers_horizon(future, columns):
+    """True when every lead hour has a value in every column."""
+    if future is None or not set(columns) <= set(future.columns):
+        return False
+    hours = range(1, MAX_HORIZON + 1)
+    return bool(future.reindex(hours)[list(columns)].notna().all().all())
+
+
 def forecast_from_latest(models, df, interval_models=None):
     """Produce the live 1-72 hour forecast from the most recent measured hour."""
     latest = df.iloc[-1]
@@ -156,10 +164,11 @@ def forecast_from_latest(models, df, interval_models=None):
     weather = _aligned_future("data/forecast_weather.csv", anchor, WEATHER_COLS)
     cams = _aligned_future("data/reference_forecast.csv", anchor, ["pm2_5"])
 
+    # Partly covered counts as degraded: those hours get a carried-forward value.
     degraded = []
-    if weather is None:
+    if not _covers_horizon(weather, WEATHER_COLS):
         degraded.append("weather")
-    if cams is None:
+    if not _covers_horizon(cams, ["pm2_5"]):
         degraded.append("CAMS")
 
     base = {c: latest[c] for c in MODEL_FEATURES if not c.startswith("fut_")}

@@ -76,6 +76,11 @@ WEATHER_RENAME = {
 }
 
 
+# The forecast starts from the last hour of *yesterday* (UTC date), or earlier if
+# the monitors lag. A job that GitHub starts after midnight in Karachi would get
+# files beginning a day too late without asking for past days as well.
+PAST_DAYS = 3
+
 RETRIES = 4          # attempts per request
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
@@ -167,6 +172,7 @@ def fetch_forecast_weather(days=4):
             "longitude": LON,
             "hourly": WEATHER_VARS,
             "timezone": TIMEZONE,
+            "past_days": PAST_DAYS,
             "forecast_days": days,
         },
         WEATHER_VARS,
@@ -194,6 +200,7 @@ def fetch_reference_forecast(days=4):
             "longitude": LON,
             "hourly": POLLUTANT_VARS,
             "timezone": TIMEZONE,
+            "past_days": PAST_DAYS,
             "forecast_days": days,
         },
         POLLUTANT_VARS,

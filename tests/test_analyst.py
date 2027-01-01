@@ -23,8 +23,8 @@ FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 
 
 @pytest.fixture(autouse=True)
-def frozen_now(monkeypatch):
-    """Pretend it is the hour the committed forecast starts."""
+def frozen_now(monkeypatch, frozen_artefacts):
+    """Pretend it is the hour the snapshot forecast starts."""
     start = chat_facts._forecast_frame()["timestamp"].min()
     monkeypatch.setattr(analyst, "_now", lambda: start)
     return start
@@ -424,11 +424,16 @@ def test_the_eval_runs_end_to_end_with_a_stand_in(facts):
     assert t["invented_numbers_shown_to_user"] == 0 and "p90_latency_s" in t
 
 
-def test_parts_of_day_are_in_time_order(facts):
+def test_parts_of_day_are_in_time_order(facts, frozen_now):
     order = {"night": 0, "morning": 1, "afternoon": 2, "evening": 3}
     for section in (facts["forecast"]["parts_of_day"], facts["weather"]["parts_of_day"]):
-        keys = [(pd.Timestamp(" ".join(p["when"].split()[1:3]) + " 2026"), order[p["when"].split()[-1]])
-                for p in section]
+        keys = []
+        for p in section:
+            # Labels carry no year. A month before the current one is next year.
+            day, month = p["when"].split()[1:3]
+            month = pd.Timestamp(f"1 {month} 2000").month
+            year = frozen_now.year + (month < frozen_now.month)
+            keys.append((pd.Timestamp(year, month, int(day)), order[p["when"].split()[-1]]))
         assert keys == sorted(keys)
 
 

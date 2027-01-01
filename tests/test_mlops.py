@@ -347,6 +347,30 @@ def test_forecast_keeps_real_cams_when_available(tmp_path, monkeypatch):
     assert fc["cams_pm2_5"].notna().all() and fc["cams_pm2_5"].nunique() > 10
 
 
+def test_inputs_that_start_a_day_late_are_flagged_as_degraded(tmp_path, monkeypatch):
+    from forecast_model import forecast_from_latest
+
+    monkeypatch.chdir(tmp_path)
+    _future_files(tmp_path, with_weather=True, with_cams=True)
+    for name in ["forecast_weather.csv", "reference_forecast.csv"]:
+        path = tmp_path / "data" / name
+        pd.read_csv(path).iloc[24:].to_csv(path, index=False)
+    fc, degraded = forecast_from_latest({h: _Stub() for h in range(1, 73)}, _latest_row())
+    assert degraded == ["weather", "CAMS"]
+    assert fc["cams_pm2_5"].iloc[:24].isna().all() and fc["cams_pm2_5"].iloc[24:].notna().all()
+
+
+def test_forecast_inputs_are_requested_with_past_days(monkeypatch):
+    import fetch_data
+
+    asked = []
+    monkeypatch.setattr(fetch_data, "_hourly_frame",
+                        lambda url, params, variables, rename: asked.append(params))
+    fetch_data.fetch_forecast_weather()
+    fetch_data.fetch_reference_forecast()
+    assert [p["past_days"] for p in asked] == [fetch_data.PAST_DAYS] * 2
+
+
 def test_fetch_retries_then_gives_up_and_does_not_retry_client_errors(monkeypatch):
     import fetch_data
     import requests

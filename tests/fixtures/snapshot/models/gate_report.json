@@ -1,0 +1,67 @@
+{
+  "decision": "pass",
+  "checks": [
+    {
+      "name": "beats CAMS",
+      "passed": true,
+      "detail": "mean skill vs CAMS +52.9%"
+    },
+    {
+      "name": "beats persistence",
+      "passed": true,
+      "detail": "mean skill vs persistence +27.1%"
+    },
+    {
+      "name": "no regression vs CAMS",
+      "passed": true,
+      "detail": "+52.2% -> +52.9% (drop -0.7%, limit 5%)"
+    },
+    {
+      "name": "no regression at 24h",
+      "passed": true,
+      "detail": "MAE 9.61 -> 9.06 (-5.7%, limit 15%)"
+    }
+  ],
+  "warnings": [
+    {
+      "name": "live inputs",
+      "passed": true,
+      "detail": "weather and CAMS forecasts both fresh"
+    },
+    {
+      "name": "interval coverage 1h",
+      "passed": true,
+      "detail": "79.7% (target 80%, warn outside 70%-90%)"
+    },
+    {
+      "name": "interval coverage 3h",
+      "passed": true,
+      "detail": "77.4% (target 80%, warn outside 70%-90%)"
+    },
+    {
+      "name": "interval coverage 6h",
+      "passed": true,
+      "detail": "76.0% (target 80%, warn outside 70%-90%)"
+    },
+    {
+      "name": "interval coverage 12h",
+      "passed": true,
+      "detail": "72.9% (target 80%, warn outside 70%-90%)"
+    },
+    {
+      "name": "interval coverage 24h",
+      "passed": true,
+      "detail": "77.9% (target 80%, warn outside 70%-90%)"
+    },
+    {
+      "name": "interval coverage 48h",
+      "passed": true,
+      "detail": "74.3% (target 80%, warn outside 70%-90%)"
+    },
+    {
+      "name": "interval coverage 72h",
+      "passed": true,
+      "detail": "72.7% (target 80%, warn outside 70%-90%)"
+    }
+  ]
+}

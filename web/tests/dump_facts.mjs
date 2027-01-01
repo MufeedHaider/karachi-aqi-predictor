@@ -1,7 +1,7 @@
-// Prints the facts the website's function would build from the repo's own data files,
+// Prints the facts the website's function would build from the data files under a root,
 // for a given Karachi time and weather payload. Used by tests/test_web_parity.py to
 // check the JavaScript and Python implementations agree.
-//   node dump_facts.mjs <repo root> <now as "YYYY-MM-DD HH:MM"> <weather.json>
+//   node dump_facts.mjs <data root> <now as "YYYY-MM-DD HH:MM"> <weather.json>
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gather, parseCSV, parseKt } from '../netlify/functions/lib/facts.mjs';

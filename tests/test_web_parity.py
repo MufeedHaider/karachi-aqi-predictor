@@ -19,6 +19,8 @@ import chat_facts  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WEB = os.path.join(ROOT, "web")
 NODE = shutil.which("node")
+# the same frozen files conftest.py gives the Python side
+SNAPSHOT = os.path.join(ROOT, "tests", "fixtures", "snapshot")
 
 pytestmark = pytest.mark.skipif(not NODE or not os.path.isdir(WEB), reason="needs Node and web/")
 
@@ -72,14 +74,14 @@ def test_js_and_python_build_the_same_facts(tmp_path, hours):
     path.write_text(json.dumps(payload))
 
     py = chat_facts.gather(now, weather_payload=payload)
-    js = json.loads(run_node("tests/dump_facts.mjs", ROOT, f"{now:%Y-%m-%d %H:%M}", str(path)))
+    js = json.loads(run_node("tests/dump_facts.mjs", SNAPSHOT, f"{now:%Y-%m-%d %H:%M}", str(path)))
     same(json.loads(json.dumps(py, default=str)), js)
 
 
 def test_js_and_python_agree_when_weather_is_down(tmp_path):
     now = chat_facts._forecast_frame()["timestamp"].min()
     py = chat_facts.gather(now, weather_payload={"oops": 1})
-    js = json.loads(run_node("tests/dump_facts.mjs", ROOT, f"{now:%Y-%m-%d %H:%M}", "-"))
+    js = json.loads(run_node("tests/dump_facts.mjs", SNAPSHOT, f"{now:%Y-%m-%d %H:%M}", "-"))
     same(json.loads(json.dumps(py, default=str)), js)
 
 
