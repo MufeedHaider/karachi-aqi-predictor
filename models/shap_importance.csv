@@ -1,49 +1,49 @@
 feature,label,mean_shap,horizon_hours
-cams_gap,Measured minus CAMS (now),5.9977417,24
-fut_cams_pm25,CAMS forecast for target hour,4.0059342,24
-fut_wind_speed,Forecast wind speed,2.8273487,24
-pm25_roll3,Measured PM2.5 3h mean,2.4217052,24
-wind_dispersion,Wind dispersion,1.5645988,24
-pm25_lag24,Measured PM2.5 24h ago,1.5150162,24
-fut_wind_dir,Forecast wind direction,1.4929192,24
-cams_pm25,CAMS PM2.5 (now),1.3127676,24
-so2,SO2,1.1234385,24
-cams_pm10,CAMS PM10,1.0943447,24
-month,Month,1.0170702,24
-fut_temperature,Forecast temperature,1.0115055,24
-cams_ratio,Measured / CAMS ratio (now),0.8938394,24
-pm25_lag48,Measured PM2.5 48h ago,0.865143,24
-month_cos,month cos,0.84144825,24
-co,CO,0.73439866,24
-temperature,Temperature,0.63894457,24
-pm25_lag1,Measured PM2.5 1h ago,0.6192424,24
-cams_ratio_roll24,Measured / CAMS ratio (24h mean),0.5779931,24
-wind_dir,Wind direction,0.5287143,24
-heat_humidity,Heat x humidity,0.51630014,24
-pm25_lag3,Measured PM2.5 3h ago,0.50229996,24
-pm25_std24,Measured PM2.5 24h volatility,0.48207483,24
-fut_humidity,Forecast humidity,0.47739697,24
-no2,NO2,0.4637855,24
-pm_ratio,CAMS PM2.5 / PM10 ratio,0.4471597,24
-wind_speed,Wind speed,0.4442356,24
-pressure,Pressure,0.4432741,24
-pm25_roll24,Measured PM2.5 24h mean,0.40125993,24
-pm25_roll6,Measured PM2.5 6h mean,0.3447414,24
-fut_pressure,Forecast pressure,0.3012237,24
-pm25_lag12,Measured PM2.5 12h ago,0.29755664,24
-pm25_roll12,Measured PM2.5 12h mean,0.297451,24
-humidity,Humidity,0.29208496,24
-dow_sin,dow sin,0.2803165,24
-hour,Hour of day,0.23648211,24
-ozone,Ozone,0.23519528,24
-pm25_lag6,Measured PM2.5 6h ago,0.22562578,24
-day_of_week,Day of week,0.1722206,24
-month_sin,month sin,0.15571603,24
-hour_cos,hour cos,0.14026503,24
-dow_cos,dow cos,0.07123117,24
-hour_sin,hour sin,0.070148036,24
-fut_hour_sin,Target hour (sin),0.0247341,24
-is_rush_hour,Rush hour,0.017707571,24
-fut_hour_cos,Target hour (cos),0.014076592,24
-is_weekend,Weekend,0.010286143,24
-fut_is_rush_hour,Target hour is rush hour,0.0036415742,24
+cams_gap,Measured minus CAMS (now),6.3100305,24
+fut_cams_pm25,CAMS forecast for target hour,4.00347,24
+fut_wind_speed,Forecast wind speed,2.7753487,24
+pm25_roll3,Measured PM2.5 3h mean,2.3346665,24
+wind_dispersion,Wind dispersion,1.6601869,24
+fut_wind_dir,Forecast wind direction,1.5802463,24
+pm25_lag24,Measured PM2.5 24h ago,1.469557,24
+cams_pm10,CAMS PM10,1.38168,24
+month,Month,1.1344647,24
+cams_pm25,CAMS PM2.5 (now),1.0772641,24
+cams_ratio,Measured / CAMS ratio (now),0.94160753,24
+so2,SO2,0.93660676,24
+month_cos,month cos,0.9158004,24
+pm25_lag48,Measured PM2.5 48h ago,0.8107767,24
+fut_temperature,Forecast temperature,0.7936779,24
+pm25_lag1,Measured PM2.5 1h ago,0.7668385,24
+wind_dir,Wind direction,0.71250296,24
+temperature,Temperature,0.68530345,24
+wind_speed,Wind speed,0.6512864,24
+co,CO,0.64018494,24
+fut_humidity,Forecast humidity,0.5205863,24
+pressure,Pressure,0.5177799,24
+cams_ratio_roll24,Measured / CAMS ratio (24h mean),0.50479347,24
+heat_humidity,Heat x humidity,0.46966204,24
+no2,NO2,0.4673032,24
+pm25_std24,Measured PM2.5 24h volatility,0.46452653,24
+pm25_roll24,Measured PM2.5 24h mean,0.43427914,24
+pm_ratio,CAMS PM2.5 / PM10 ratio,0.42115334,24
+pm25_roll6,Measured PM2.5 6h mean,0.37965333,24
+pm25_lag3,Measured PM2.5 3h ago,0.3568192,24
+pm25_roll12,Measured PM2.5 12h mean,0.34601521,24
+humidity,Humidity,0.2930203,24
+pm25_lag12,Measured PM2.5 12h ago,0.2722665,24
+hour,Hour of day,0.24883531,24
+fut_pressure,Forecast pressure,0.22555459,24
+dow_sin,dow sin,0.2253083,24
+day_of_week,Day of week,0.2071141,24
+pm25_lag6,Measured PM2.5 6h ago,0.20165285,24
+ozone,Ozone,0.19721411,24
+hour_cos,hour cos,0.12497706,24
+month_sin,month sin,0.115466245,24
+dow_cos,dow cos,0.078229465,24
+hour_sin,hour sin,0.07597248,24
+fut_hour_cos,Target hour (cos),0.037827294,24
+is_weekend,Weekend,0.024254205,24
+fut_hour_sin,Target hour (sin),0.023014925,24
+is_rush_hour,Rush hour,0.019170187,24
+fut_is_rush_hour,Target hour is rush hour,0.011730923,24
